@@ -4,18 +4,18 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CodePlan 比价 · AI 套餐中立对比</title>
-<meta name="description" content="中立、免费的 AI 套餐对比：Coding + Token + Video + Image + Audio 五大场景，55家平台、95+套餐全覆盖（另有1家中转站未上线）。" />
+<meta name="description" content="中立、免费的 AI 套餐对比：Coding + Token + Video + Image + Audio 五大场景，58家平台、127个套餐全覆盖（另有1家中转站未上线）。" />
 <link rel="canonical" href="https://codeplan.example.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="CodePlan 比价 · AI 套餐中立对比" />
-<meta property="og:description" content="中立、免费的 AI 套餐对比：Coding + Token + Video + Image + Audio 五大场景，55家平台、95+套餐全覆盖。" />
+<meta property="og:description" content="中立、免费的 AI 套餐对比：Coding + Token + Video + Image + Audio 五大场景，58家平台、127个套餐全覆盖。" />
 <meta property="og:url" content="https://codeplan.example.com/" />
 <meta property="og:site_name" content="CodePlan·比价" />
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:image" content="https://codeplan.example.com/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="CodePlan 比价 · AI 套餐中立对比" />
-<meta name="twitter:description" content="中立、免费的 AI 套餐对比：Coding + Token + Video + Image + Audio 五大场景，55家平台、95+套餐全覆盖。" />
+<meta name="twitter:description" content="中立、免费的 AI 套餐对比：Coding + Token + Video + Image + Audio 五大场景，58家平台、127个套餐全覆盖。" />
 <meta name="twitter:image" content="https://codeplan.example.com/og-image.png" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📊</text></svg>" type="image/svg+xml" />
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
@@ -356,7 +356,7 @@
     <span class="live-badge"><span class="live-dot"></span>2026 持续更新</span>
   </div>
   <h1>AI 套餐比价，<em>一个页面全搞定</em>。</h1>
-  <p class="lede">Coding、Token、视频、图片、音频 — 五大场景 55 家平台（另有 1 家中转站未上线），中立、免费、人工核对。按平台 / 模型 / 价格上限筛选，直达开通。</p>
+  <p class="lede">Coding、Token、视频、图片、音频 — 五大场景 58 家平台（另有 1 家中转站未上线），中立、免费、人工核对。按平台 / 模型 / 价格上限筛选，直达开通。</p>
   <p class="lede" style="margin-top:8px;font-size:14px;color:var(--ink-4);">💡 Credits 类套餐按平台积分计量，与 Token 不直接等价。</p>
   <div class="hero-stats" id="heroStats"></div>
 </section>
@@ -539,7 +539,11 @@ const COLORS = {
   'coding-openstarry': { c: '#9333ea', bg: '#f3e8ff', mark: '星' },
   'coding-opencode':   { c: '#0891b2', bg: '#cffafe', mark: 'G' },
   'coding-xkiro':      { c: '#0f766e', bg: '#ccfbf1', mark: 'X' },
+  'coding-wmai':       { c: '#7c2d12', bg: '#ffedd5', mark: 'W' },
+  'coding-opendesign': { c: '#4338ca', bg: '#e0e7ff', mark: 'O' },
+  'coding-commandcode':{ c: '#166534', bg: '#dcfce7', mark: 'C' },
   'discontinued-jdcloud': { c: '#9ca3af', bg: '#f3f4f6', mark: 'J' },
+  'discontinued-baidu': { c: '#9ca3af', bg: '#f3f4f6', mark: '百' },
   // Token
   'token-chatgpt':     { c: '#10a37f', bg: '#d1fae5', mark: 'C' },
   'token-opencode':    { c: '#0891b2', bg: '#cffafe', mark: 'G' },
@@ -837,7 +841,7 @@ function reqCell(plan) {
   const fmtN = v => v == null ? null : (v >= 10000 ? (v/10000).toFixed(v % 10000 ? 1 : 0) + '万' : v.toLocaleString());
   const h5 = u.fiveHour != null ? '<span class="req-num">'+fmtN(u.fiveHour)+'</span>' : '<span class="ph">待核实</span>';
   const wk = u.weekly != null ? '<span class="req-num">'+fmtN(u.weekly)+'</span>' : '<span class="ph">待核实</span>';
-  // 请求数单位：call→次、prompt→Prompts、token→token、credit→Credits、afp→AFP
+  // 额度单位：call→次、prompt→Prompts、token→token、credit→Credits、afp→AFP
   const unitMap = { call:'次', prompt:'Prompts', token:'token', credit:'Credits', afp:'AFP' };
   const unit = unitMap[plan.quotaUnit] || '';
   let mo;
@@ -979,7 +983,7 @@ function compareHtml(provs) {
   const emptyFiltered = codingPlans.length === 0;
   const tblHtml = emptyFiltered
     ? '<div class="group-empty">没有套餐符合当前筛选条件。点「重置」恢复。</div>'
-    : '<div class="cmp-tbl-wrap"><table class="cmp-tbl"><colgroup><col class="c-platform"><col class="c-plan"><col class="c-sub"><col class="c-price"><col class="c-price"><col class="c-price"><col class="c-req"><col class="c-req"><col class="c-req"><col class="c-models"><col class="c-benefits"><col class="c-remark"></colgroup><thead><tr><th scope="col">平台</th><th scope="col">方案</th><th scope="col">开通</th><th scope="col">月付</th><th scope="col">季付折月均</th><th scope="col">年付折月均</th><th scope="col">5h 请求数</th><th scope="col">周请求数</th><th scope="col">月总请求数</th><th scope="col">支持模型</th><th scope="col">额外权益</th><th scope="col">备注</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>';
+    : '<div class="cmp-tbl-wrap"><table class="cmp-tbl"><colgroup><col class="c-platform"><col class="c-plan"><col class="c-sub"><col class="c-price"><col class="c-price"><col class="c-price"><col class="c-req"><col class="c-req"><col class="c-req"><col class="c-models"><col class="c-benefits"><col class="c-remark"></colgroup><thead><tr><th scope="col">平台</th><th scope="col">方案</th><th scope="col">开通</th><th scope="col">月付</th><th scope="col">季付折月均</th><th scope="col">年付折月均</th><th scope="col">5h 额度</th><th scope="col">周额度</th><th scope="col">月总额度</th><th scope="col">支持模型</th><th scope="col">额外权益</th><th scope="col">备注</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>';
 
   const catLabel = CAT_LABELS[currentCategory] || currentCategory;
   return '<div class="cmp-card"><div class="cmp-head">'+headerChips+'</div><div class="group-label">'+catLabel+' · 每行一个档位 <span class="pill">直接列出</span></div>'+tblHtml+'<div class="cmp-note"><strong>读法：</strong>每行一个套餐档位。聚合平台为模型二次转售，可与厂商原价对照。「开通」走官方/邀请链接。<strong>橙色 = 数据待人工核实</strong>。数据来源：AIPlanHub。</div></div>';

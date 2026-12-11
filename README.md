@@ -1,8 +1,8 @@
 # CodePlan·比价
 
-> 中立、免费的 AI 套餐对比站。覆盖 Coding / Token / Video / Image / Audio 五大场景 + 已下架归档，55 家展示平台（另有 1 家中转站数据保留未上线）、95 个套餐档位，一个页面全搞定。
+> 中立、免费的 AI 套餐对比站。覆盖 Coding / Token / Video / Image / Audio 五大场景 + 已下架归档，58 家展示平台（另有 1 家中转站数据保留未上线）、127 个套餐档位，一个页面全搞定。
 
-**2026 持续更新** · 人工核对 · 非爬虫抓取 · 深/浅主题
+**2026.12.10 数据快照** · 人工核对 · 非爬虫抓取 · 深/浅主题
 
 ---
 
@@ -10,7 +10,7 @@
 
 - **5 大场景 + 已下架归档**：Coding / Token / Video / Image / Audio / 已下架，分类 tab 切换（中转站 relay 数据保留但未上线，不计入展示）
 - **卡片概览**：每家平台一张卡片，星级评分 + 编辑点评 + 支持模型 + 最低价，点击卡片筛选下方对比表
-- **12 列对比大表**：平台 / 方案 / 开通 / 月付 / 季付折月均 / 年付折月均 / 5h请求数 / 周请求数 / 月总请求数 / 支持模型 / 额外权益 / 备注
+- **12 列对比大表**：平台 / 方案 / 开通 / 月付 / 季付折月均 / 年付折月均 / 5h额度 / 周额度 / 月总额度 / 支持模型 / 额外权益 / 备注
 - **多维度筛选**：平台下拉、模型下拉、月付/季付折月均/年付折月均上限、计费方式（全部/Coding/Token/Credits），组合生效
 - **跨币种折算**：美元套餐自动按 7.2 汇率折算人民币参与排序和价格筛选，显示 `$20 ≈¥144`
 - **排行徽章**：入门 / 性价比 / 进阶 / 旗舰 / 活动 / 免费 / 按量 / 售罄 / 团队，同分内可置顶 featured 平台
@@ -22,15 +22,15 @@
 
 | 分类 | 平台数 | 说明 |
 |---|---|---|
-| 💻 Coding | 27 | 按次订阅的编程套餐（智谱/稳明/字节方舟/Kimi/百度/腾讯…） |
+| 💻 Coding | 29 | 按次订阅的编程套餐（智谱/稳明/字节方舟/Kimi/腾讯/WM AI/OpenDesign/CommandCode…） |
 | 🎫 Token | 9 | 按 token 计费（阿里/小米/方舟/腾讯/TaoToken…） |
 | 🎬 Video | 8 | 视频生成平台概览（可灵/即梦/Vidu/海螺…） |
 | 🖼️ Image | 6 | 图片生成平台概览（Midjourney/即梦/Liblib…） |
 | 🎵 Audio | 4 | 音频生成平台概览（Suno/Udio/Ace Studio…） |
-| 📦 已下架 | 1 | 停服平台归档（京东云） |
+| 📦 已下架 | 2 | 停服平台归档（京东云、百度·千帆经典 Coding Plan） |
 | 🚇 中转站 | 1 | 数据保留但未上线（幻境 MirageAI，不展示） |
 
-表内展示平台合计 55 家（Coding 27 + Token 9 + Video 8 + Image 6 + Audio 4 + 已下架 1）；另有 1 家中转站（relay-mirage）数据保留未上线，数据总量 56 家。
+表内展示平台合计 58 家（Coding 29 + Token 9 + Video 8 + Image 6 + Audio 4 + 已下架 2）；另有 1 家中转站（relay-mirage）数据保留未上线，数据总量 59 家。
 
 Video / Image / Audio / 已下架 / 中转站 类别暂仅含平台概览或保留数据，无套餐明细，数据持续整理中。
 
@@ -38,7 +38,8 @@ Video / Image / Audio / 已下架 / 中转站 类别暂仅含平台概览或保�
 
 - 纯静态单文件 `index.html`（HTML + 内联 CSS + 原生 JS，无框架）
 - 数据：`data/providers.json`（平台）+ `data/plans.json`（套餐）
-- 数据由 `data/_generate_data.py` **一条命令**生成（内部自动注入编辑点评）；`data/_add_reviews.py` 可单独运行更新点评
+- 数据由 `data/_generate_data.py` **一条命令**生成（内部自动注入编辑点评）；Coding 平台先经 `data/_sync_coding.py` 从 AIPlanHub 快照映射为 `data/coding_data.py`
+- `data/_add_reviews.py` 可单独运行更新点评；Token / Video / Image / Audio 数据仍直接维护在 `_generate_data.py`
 - 字体：Inter + JetBrains Mono（Google Fonts）
 - CSS 变量驱动主题，`color-mix()` 实现深浅色自适应
 
@@ -59,8 +60,12 @@ python3 -m http.server 8765
 boke/
 ├── index.html                  # 站点主体（HTML + CSS + JS 单文件）
 ├── data/
-│   ├── providers.json          # 55 家展示平台 + 1 家中转站保留未上线（共 56 条）
-│   ├── plans.json              # 95 个套餐档位
+│   ├── providers.json          # 58 家展示平台 + 1 家中转站保留未上线（共 59 条）
+│   ├── plans.json              # 127 个套餐档位
+│   ├── coding_data.py          # 自动生成：Coding 平台/套餐/额度（勿手改）
+│   ├── _sync_coding.py         # AIPlanHub 快照 → coding_data.py 映射脚本
+│   ├── _upstream/
+│   │   └── coding-2026-12-10.json  # AIPlanHub 原始快照（plans + ratings）
 │   ├── _generate_data.py       # 数据生成脚本（源）
 │   └── _add_reviews.py         # 编辑点评补充脚本
 ├── docs/
@@ -82,11 +87,11 @@ boke/
   "url": "https://...",            // 官网/开通链接
   "blurb": "一句话简介",
   "rating": 4.0,                   // 主观评分 0-5
-  "headline": "¥29.9 起 · ...",
+  "headline": "¥45 起 · 4 档",
   "tags": ["按次", "按 token"],
   "review": "编辑点评正文",          // 卡片主体内容
   "featured": false,               // true 则同分内置顶
-  "asOf": "2026-07-31"
+  "asOf": "2026-12-10"
 }
 ```
 
@@ -115,11 +120,11 @@ boke/
   "source": "https://...",
   "sourceType": "manual",          // manual 手动 / api 接口同步
   "isPlaceholder": false,
-  "asOf": "2026-07-31"
+  "asOf": "2026-12-10"
 }
 ```
 
-**橙色「待核实」** 文字出现在对比表中 `usageWindow` 字段为 null 的单元格（如 5h 请求数、周请求数等），表示该配额数据尚未录入或待人工核实。`isPlaceholder` 字段当前全为 false，仅预留未来用于标记整条套餐为占位数据。
+**橙色「待核实」** 文字出现在对比表中 `usageWindow` 字段为 null 的单元格（如 5h 额度、周额度等），表示该配额数据尚未录入或待人工核实。`isPlaceholder` 字段当前全为 false，仅预留未来用于标记整条套餐为占位数据。
 
 ## 🔗 开通链接策略
 
@@ -129,7 +134,7 @@ boke/
 - **其余平台一律官方直链**，不带任何第三方邀请码
 - **ChatGPT** 指向官方定价页 `openai.com/chatgpt/pricing`（美元计价，自动折算人民币对比）
 
-如需更改邀请链接，修改 `data/_generate_data.py` 对应记录后运行 `python3 data/_generate_data.py` 重新生成（已自动包含编辑点评注入），或直接改 `data/providers.json` / `data/plans.json` 的 `subscribeUrl` / `url` 字段。
+如需更改邀请链接，Coding 平台改 `data/_sync_coding.py` 的 `PROVIDER_META`，其余分类改 `data/_generate_data.py`，然后运行 `python3 data/_sync_coding.py && python3 data/_generate_data.py` 重新生成（已自动包含编辑点评注入），或直接改 `data/providers.json` / `data/plans.json` 的 `subscribeUrl` / `url` 字段。
 
 ## 🎨 设计要点
 

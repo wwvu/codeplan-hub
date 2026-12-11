@@ -1,287 +1,20 @@
 [
   {
-    "id": "coding-chatgpt",
-    "category": "coding",
-    "name": "ChatGPT",
-    "type": "vendor",
-    "url": "https://openai.com/chatgpt/pricing/",
-    "blurb": "OpenAI 官方 AI 编程平台，GPT-5.4/Codex/Image-2 多模态全覆盖",
-    "rating": 5.0,
-    "headline": "$20/月起 · Plus/Team 双档",
-    "tags": [
-      "多模态",
-      "Coding",
-      "图片生成"
-    ],
-    "asOf": "2026-07-31",
-    "review": "OpenAI 官方，GPT-5.4/Codex/Image-2 全覆盖"
-  },
-  {
-    "id": "coding-sensenova",
-    "category": "coding",
-    "name": "商汤SenseNova",
-    "type": "vendor",
-    "url": "https://www.sensenova.cn/token-plan",
-    "blurb": "商汤自研 SenseNova 6.7 Flash-Lite / U1 Fast，免费公测中",
-    "rating": 5.0,
-    "headline": "免费公测 · 1500次/5h",
-    "tags": [
-      "免费",
-      "自研模型"
-    ],
-    "asOf": "2026-07-31",
-    "review": "商汤自研 SenseNova 6.7 Flash-Lite / U1 Fast，免费公测中，性价比极高，编程体验优秀"
-  },
-  {
     "id": "coding-zhipu",
     "category": "coding",
     "name": "智谱AI",
     "type": "vendor",
     "url": "https://www.bigmodel.cn/invite?icode=naEahtDGpOp7hfCi6MPFVunfet45IvM%2BqDogImfeLyI%3D",
-    "blurb": "GLM-5.2/GLM-5-Turbo/GLM-4.7 三档方案，新版积分制价格大幅上调，性价比差",
-    "rating": 1.0,
-    "headline": "¥49起 · 积分制大涨价",
+    "blurb": "GLM-5.4/5.3/5.3-Flash，积分制三档，官方价 ¥118 起，比第三方贵一截",
+    "rating": 2.5,
+    "headline": "¥118 起 · 3 档",
     "tags": [
       "GLM",
       "积分制",
       "涨价"
     ],
-    "asOf": "2026-07-31",
-    "review": "⚠️ 新版积分制价格大幅上调：Lite ¥118 / Pro ¥538 / Max ¥1078；MCP 与模型共享额度，OpenClaw 采用次级调度，当前性价比很差"
-  },
-  {
-    "id": "coding-wenming",
-    "category": "coding",
-    "name": "稳明光语纪",
-    "type": "aggregator",
-    "url": "https://wenming7.cn/sales?ref=6FRFQW2D",
-    "blurb": "AI 应用商城，转售 GLM-5.2 / DeepSeek-V4-Flash，按次与按 token 两种套餐并行",
-    "rating": 4.0,
-    "headline": "¥29.9 起 · 5000 万 token 限时",
-    "tags": [
-      "按次",
-      "按 token",
-      "新用户低价"
-    ],
-    "featured": true,
-    "asOf": "2026-07-31",
-    "review": "AI 应用商城转售，GLM-5.2 + DeepSeek-V4-Flash 双线并行，按次和按 token 两种套餐可切换，新用户 ¥29.9 活动价有竞争力"
-  },
-  {
-    "id": "coding-bytedance",
-    "category": "coding",
-    "name": "字节·方舟",
-    "type": "vendor",
-    "url": "https://volcengine.com/L/RYnDeTYySYQ/",
-    "blurb": "GLM-5.2 / Doubao-Seed-2.1-turbo / Kimi-K2.7，双层计费不透明",
-    "rating": 4.0,
-    "headline": "¥40/月起 · 计费不透明",
-    "tags": [
-      "双层计费",
-      "Doubao",
-      "不透明"
-    ],
-    "asOf": "2026-07-31",
-    "review": "⚠️ 双层计费：名义按调用次数，实际 Token 消耗大会被按 2-3 次甚至更多次扣费，计费不透明，无用量明细（蓝点网/V2EX/微博多源证实）"
-  },
-  {
-    "id": "coding-charm",
-    "category": "coding",
-    "name": "Charm Hyper",
-    "type": "aggregator",
-    "url": "https://hyper.charm.land/",
-    "blurb": "DeepSeek-V4-Flash/Pro + GLM-5.2，含免费档和Bundle充值",
-    "rating": 3.5,
-    "headline": "$0 起 · 美元计费",
-    "tags": [
-      "免费档",
-      "Bundle充值",
-      "美元"
-    ],
-    "asOf": "2026-07-31",
-    "review": "海外聚合平台，含免费档和 Bundle 充值，$0/$5/$10/$20 多档，适合美元结算用户"
-  },
-  {
-    "id": "coding-meituan",
-    "category": "coding",
-    "name": "Meituan CatPaw",
-    "type": "vendor",
-    "url": "https://catpaw.meituan.com/",
-    "blurb": "美团出品，Coding Plan 免费版，需下载客户端",
-    "rating": 4.0,
-    "headline": "免费 · 需下载客户端",
-    "tags": [
-      "免费",
-      "美团"
-    ],
-    "asOf": "2026-07-31",
-    "review": "美团出品，免费版需下载客户端，公司内部接入较方便"
-  },
-  {
-    "id": "coding-kimi",
-    "category": "coding",
-    "name": "Kimi",
-    "type": "vendor",
-    "url": "https://kimi-bot.com/activities/zh-cn/invite/share?scenario=invite&from=share_poster&invitation_code=22K28A",
-    "blurb": "月之暗面，Kimi-K3/K2.7-Code，四档方案，额度消耗较快",
-    "rating": 3.0,
-    "headline": "¥49/月起 · 四档方案",
-    "tags": [
-      "Kimi",
-      "Coding"
-    ],
-    "asOf": "2026-07-31",
-    "review": "月之暗面四档方案（Andante/Moderato/Allegretto/Allegro），网友反馈额度消耗较快，¥39 起"
-  },
-  {
-    "id": "coding-aliyun",
-    "category": "coding",
-    "name": "阿里·百炼",
-    "type": "vendor",
-    "url": "https://bailian.console.aliyun.com/",
-    "blurb": "Qwen3.6-Plus 专属，每周 45,000 次请求，Pro 固定 ¥200/月",
-    "rating": 3.0,
-    "headline": "¥200/月 · Qwen3.6-Plus",
-    "tags": [
-      "Qwen",
-      "按量"
-    ],
-    "asOf": "2026-07-31",
-    "review": "Pro 专属 Qwen3.6-Plus，Pro 固定 ¥200/月，每周 45,000 次请求，模型单一但稳定"
-  },
-  {
-    "id": "coding-lanyun",
-    "category": "coding",
-    "name": "蓝耘元生代云",
-    "type": "aggregator",
-    "url": "https://console.lanyun.net/#/register",
-    "blurb": "GLM-5.1 三档方案，高峰/非高峰差异化扣额，调用速度较慢",
-    "rating": 3.0,
-    "headline": "¥49起 · 差异化扣额",
-    "tags": [
-      "GLM",
-      "差异化扣额",
-      "高峰期限流"
-    ],
-    "asOf": "2026-07-31",
-    "review": "高峰与非高峰差异化扣额，GLM-5.1 没有 429 限流但调用速度较慢，¥49 起三档"
-  },
-  {
-    "id": "coding-tencent",
-    "category": "coding",
-    "name": "腾讯·Coding",
-    "type": "vendor",
-    "url": "https://console.cloud.tencent.cn/tokenhub/codingplan?regionId=1",
-    "blurb": "GLM-5 / Kimi-K2.5 / MiniMax-M2.5，Lite/Pro 双档",
-    "rating": 3.0,
-    "headline": "¥40/月起 · 首月¥7.9",
-    "tags": [
-      "GLM",
-      "Kimi",
-      "MiniMax"
-    ],
-    "asOf": "2026-07-31",
-    "review": "腾讯云出品，GLM-5/Kimi-K2.5/MiniMax-M2.5 三模型，首月 ¥7.9 优惠价吸引新用户"
-  },
-  {
-    "id": "coding-baidu",
-    "category": "coding",
-    "name": "百度·千帆",
-    "type": "vendor",
-    "url": "https://cloud.baidu.com/product/codingplan.html",
-    "blurb": "GLM / DeepSeek / Kimi，四档方案，按 Token 计费",
-    "rating": 3.0,
-    "headline": "¥4.9/月起 · Token 计费",
-    "tags": [
-      "GLM",
-      "DeepSeek",
-      "Kimi",
-      "Token计费"
-    ],
-    "asOf": "2026-07-31",
-    "review": "百度千帆，GLM/DeepSeek/Kimi 全系，¥4.9 起四档，按 Token 量计费而非按次"
-  },
-  {
-    "id": "coding-iflytek",
-    "category": "coding",
-    "name": "讯飞星辰",
-    "type": "vendor",
-    "url": "https://maas.xfyun.cn/packageSubscription",
-    "blurb": "GLM-5.2 / Spark X2 Agent / Kimi-K2.7-Code，高效/速通双档",
-    "rating": 3.0,
-    "headline": "¥199/月起 · Spark赋能",
-    "tags": [
-      "Spark",
-      "GLM",
-      "Kimi"
-    ],
-    "asOf": "2026-07-31",
-    "review": "讯飞星辰平台，GLM-5.2/Spark X2 Agent/Kimi-K2.7-Code，高效版 ¥199 起"
-  },
-  {
-    "id": "coding-jieyue",
-    "category": "coding",
-    "name": "阶跃星辰",
-    "type": "vendor",
-    "url": "https://platform.stepfun.com",
-    "blurb": "Step-3.5-Flash-2603，四档方案 (Mini/Plus/Pro/Max)",
-    "rating": 3.0,
-    "headline": "¥49/月起 · 四档定价",
-    "tags": [
-      "Step",
-      "四档"
-    ],
-    "asOf": "2026-07-31",
-    "review": "阶跃星辰自研 Step-3.5-Flash-2603，四档从 ¥49 到 ¥699，低端性价比不错"
-  },
-  {
-    "id": "coding-kuaishou",
-    "category": "coding",
-    "name": "快手StreamLake",
-    "type": "vendor",
-    "url": "https://www.streamlake.com/marketing/coding-plan",
-    "blurb": "KAT-Coder-Pro V2.5，四档方案，按 Prompts 计费",
-    "rating": 3.0,
-    "headline": "¥29/月起 · 按Prompts计",
-    "tags": [
-      "KAT",
-      "Prompts计费"
-    ],
-    "asOf": "2026-07-31",
-    "review": "快手 StreamLake 平台，KAT-Coder-Pro V2.5，按 Prompts 计费（非标准 Token），¥29 起四档"
-  },
-  {
-    "id": "coding-ollama",
-    "category": "coding",
-    "name": "Ollama",
-    "type": "vendor",
-    "url": "https://ollama.com/pricing",
-    "blurb": "GLM-5.1 / DeepSeek-V4-Flash / MiniMax-M2.7，含免费档",
-    "rating": 3.0,
-    "headline": "$0起 · 本地部署友好",
-    "tags": [
-      "免费",
-      "本地部署"
-    ],
-    "asOf": "2026-07-31",
-    "review": "开源本地部署平台，GLM-5.1/DeepSeek-V4-Flash/MiniMax-M2.7，免费档适合自建"
-  },
-  {
-    "id": "coding-atomcode",
-    "category": "coding",
-    "name": "AtomCode",
-    "type": "aggregator",
-    "url": "",
-    "blurb": "GLM-5.2 / DeepSeek-V4-Flash，三档方案含免费",
-    "rating": 3.0,
-    "headline": "免费起 · 三档",
-    "tags": [
-      "免费",
-      "GLM",
-      "DeepSeek"
-    ],
-    "asOf": "2026-07-31",
-    "review": "GLM-5.2/DeepSeek-V4-Flash，三档含免费，起步门槛低"
+    "asOf": "2026-12-10",
+    "review": "⚠️ 积分制：Lite ¥118 / Pro ¥538 / Max ¥1078，季付 8 折、年付 7 折；GLM-5.4 抵扣 4.6/1.1/16，非高峰 5 折"
   },
   {
     "id": "coding-zai",
@@ -289,16 +22,33 @@
     "name": "z.ai",
     "type": "aggregator",
     "url": "https://z.ai/subscribe",
-    "blurb": "GLM-5.1 国际版，2026.04.11 价格暴涨，美元计费后性价比明显下降",
-    "rating": 1.0,
-    "headline": "$18/月起 · 暴涨",
+    "blurb": "GLM 国际版，仅 5.4/5.3/5.3-Flash 三款，$18 起且季/年付有折扣",
+    "rating": 2.5,
+    "headline": "$18 起 · 3 档",
     "tags": [
       "GLM国际版",
       "美元",
-      "涨价"
+      "仅GLM"
     ],
-    "asOf": "2026-07-31",
-    "review": "⚠️ GLM-5.1 国际版，2026.04.11 价格暴涨：月付涨至 $18 / $72 / $160，美元计费后性价比明显下降"
+    "asOf": "2026-12-10",
+    "review": "⚠️ 仅 GLM-5.4/5.3/5.3-Flash 三款，$18/$80/$168，季 8 折年 7 折，比国内版还贵"
+  },
+  {
+    "id": "coding-kimi",
+    "category": "coding",
+    "name": "Kimi",
+    "type": "vendor",
+    "url": "https://kimi-bot.com/activities/zh-cn/invite/share?scenario=invite&from=share_poster&invitation_code=22K28A",
+    "blurb": "K3/K2.7-Code 五档 Go/Plus/Pro/Max/Ultra，最低档不含 Kimi Code",
+    "rating": 2.5,
+    "headline": "¥49 起 · 5 档",
+    "tags": [
+      "Kimi",
+      "Coding",
+      "五档"
+    ],
+    "asOf": "2026-12-10",
+    "review": "五档 Go/Plus/Pro/Max/Ultra（原 Andante 系改名）；Go 不含 Kimi Code，Plus 起取消周限额，¥49-1,399"
   },
   {
     "id": "coding-minimax",
@@ -306,47 +56,50 @@
     "name": "MiniMax",
     "type": "vendor",
     "url": "https://platform.minimaxi.com/subscribe/token-plan",
-    "blurb": "M3 体系：Plus/Max/Ultra 三档，2026.06.01 全面升级",
-    "rating": 2.0,
-    "headline": "¥49/月起 · M3体系",
+    "blurb": "M3.1-Flash 单模型，Go/Explore/Build 三档，¥49 起",
+    "rating": 2,
+    "headline": "¥49 起 · 3 档",
     "tags": [
       "MiniMax",
-      "M3"
+      "M3.1",
+      "单模型"
     ],
-    "asOf": "2026-07-31",
-    "review": "2026.06.01 全面升级 M3 体系，Plus ¥49/Max ¥119/Ultra ¥469 三档（年付立省2月），M2.7 参考 1500/4500/15000 次/5h，月 6~55 亿 token"
+    "asOf": "2026-12-10",
+    "review": "M3.1-Flash 单模型，Go ¥49 / Explore ¥119 / Build ¥469（年付 ¥490/1,190/4,690），首月 5 折"
   },
   {
-    "id": "coding-liantong",
+    "id": "coding-bytedance",
     "category": "coding",
-    "name": "联通云",
+    "name": "字节·方舟",
     "type": "vendor",
-    "url": "https://support.cucloud.cn/document/127/591/2357.html?id=2357&arcid=7015",
-    "blurb": "DeepSeek-V4-Pro / Kimi-K2.6 / Qwen3.6-27B，资源紧张、429限流",
-    "rating": 2.0,
-    "headline": "¥40/月起 · 资源紧张",
+    "url": "https://volcengine.com/L/RYnDeTYySYQ/",
+    "blurb": "Auto 智能路由 + 双层计费，Lite/Pro 双档，首月 2.5 折",
+    "rating": 3,
+    "headline": "¥40 起 · 2 档",
     "tags": [
-      "资源紧张",
-      "429限流",
-      "禁止API"
+      "双层计费",
+      "Auto",
+      "首月低价"
     ],
-    "asOf": "2026-07-31",
-    "review": "⚠️ 当前资源紧张 GLM-5.1 很慢 + 429 限流；支持 DeepSeek-V4 全系列；测试发现多数模型调用工具有问题，默认关闭思考模式；没有异常扣费挺耐用；禁止 API 调用"
+    "asOf": "2026-12-10",
+    "review": "⚠️ 双层计费不透明；Auto 叠加 GLM/Kimi/Doubao/DS 共 16 款，Lite/Pro 首月 ¥9.9/¥49.9"
   },
   {
-    "id": "coding-taotoken",
+    "id": "coding-aliyun",
     "category": "coding",
-    "name": "TaoToken",
-    "type": "aggregator",
-    "url": "https://taotoken.net/",
-    "blurb": "GLM-5.2，三档方案（Lite/Pro/Max）",
-    "rating": 2.0,
-    "headline": "¥39/月起 · 三档",
+    "name": "阿里·百炼",
+    "type": "vendor",
+    "url": "https://bailian.console.aliyun.com/",
+    "blurb": "Qwen3.7-Plus 等 6 款，Pro 固定 ¥200/月、90,000 次/月限量抢购",
+    "rating": 3,
+    "headline": "¥200 起 · 1 档",
     "tags": [
-      "GLM"
+      "Qwen",
+      "限量",
+      "按次"
     ],
-    "asOf": "2026-07-31",
-    "review": "GLM-5.2 为主，Lite/Pro/Max 三档，¥39 起，聚合平台性价比一般"
+    "asOf": "2026-12-10",
+    "review": "Qwen3.7-Plus 等 6 款，Pro 固定 ¥200/月、90,000 次/月，每日 09:30 限量补货"
   },
   {
     "id": "coding-yidong",
@@ -354,16 +107,33 @@
     "name": "移动云",
     "type": "vendor",
     "url": "https://ecloud.10086.cn/portal/act/codingplan",
-    "blurb": "MiniMax-M2.5，两档方案，GLM-5.1 按 4x 抵扣",
-    "rating": 2.0,
-    "headline": "¥40/月起 · GLM 4x抵扣",
+    "blurb": "MiniMax-M2.5 单模型，Lite/Pro 双档，首月 ¥7.9 起",
+    "rating": 2,
+    "headline": "¥40 起 · 2 档",
     "tags": [
       "MiniMax",
-      "4x抵扣",
+      "首月低价",
       "禁止API"
     ],
-    "asOf": "2026-07-31",
-    "review": "⚠️ 已支持 MiniMax-M2.5 与 GLM-5.1；GLM-5.1 按 4x 抵扣额度消耗更快；支持华北-呼和浩特/湖北-武汉/华南-广州资源池；Coding Plan 禁止 API 调用"
+    "asOf": "2026-12-10",
+    "review": "MiniMax-M2.5 单模型，Lite ¥40 首月 ¥7.9 / Pro ¥200 首月 ¥39.9；Coding Plan 禁止 API"
+  },
+  {
+    "id": "coding-liantong",
+    "category": "coding",
+    "name": "联通云",
+    "type": "vendor",
+    "url": "https://support.cucloud.cn/document/127/591/2357.html?id=2357&arcid=7015",
+    "blurb": "DeepSeek/MiniMax/Kimi/Qwen 九款，运营商云，高峰 429 限流",
+    "rating": 2,
+    "headline": "¥40 起 · 2 档",
+    "tags": [
+      "多模型",
+      "429限流",
+      "禁止API"
+    ],
+    "asOf": "2026-12-10",
+    "review": "DeepSeek-V4 全系 + MiniMax/Kimi/Qwen 共 9 款，¥40/200；工具调用有问题、默认关思考，GLM-5.1 高峰 429"
   },
   {
     "id": "coding-supercomp",
@@ -371,15 +141,204 @@
     "name": "国家超算互联网",
     "type": "vendor",
     "url": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/codingplan/subscriptionnotice.html",
-    "blurb": "MiniMax-M2.5 / Qwen3-235B-A22B，Lite/Pro 双档",
-    "rating": 2.0,
-    "headline": "¥20/月起 · 双档",
+    "blurb": "MiniMax-M2.5 / Qwen3-235B，Lite/Pro 双档，¥20 起全站最低价",
+    "rating": 2,
+    "headline": "¥20 起 · 2 档",
     "tags": [
       "MiniMax",
-      "Qwen"
+      "Qwen",
+      "低价"
     ],
-    "asOf": "2026-07-31",
-    "review": "国家超算互联网平台，MiniMax-M2.5/Qwen3-235B，¥20 起 Lite/Pro 双档，性价比突出"
+    "asOf": "2026-12-10",
+    "review": "MiniMax-M2.5 + Qwen3-235B，Lite ¥20 / Pro ¥100，全站最低价但模型较老"
+  },
+  {
+    "id": "coding-lanyun",
+    "category": "coding",
+    "name": "蓝耘元生代云",
+    "type": "aggregator",
+    "url": "https://console.lanyun.net/#/register",
+    "blurb": "仅 MiniMax-M2.5 / Step-3.5-Flash / GLM-5.1 三款，模型最陈旧",
+    "rating": 2,
+    "headline": "¥49 起 · 3 档",
+    "tags": [
+      "GLM",
+      "模型陈旧",
+      "差异化扣额"
+    ],
+    "asOf": "2026-12-10",
+    "review": "仅 MiniMax-M2.5/Step-3.5-Flash/GLM-5.1 三款；¥49/149/469，季 9 折年 8 折，高峰期限流"
+  },
+  {
+    "id": "coding-tencent",
+    "category": "coding",
+    "name": "腾讯·Coding",
+    "type": "vendor",
+    "url": "https://console.cloud.tencent.cn/tokenhub/codingplan?regionId=1",
+    "blurb": "仅 Auto 智能路由（GLM-5 已下线），Lite/Pro 双档，当前售罄",
+    "rating": 3,
+    "headline": "¥40 起 · 2 档",
+    "tags": [
+      "Auto",
+      "售罄",
+      "GLM已下线"
+    ],
+    "asOf": "2026-12-10",
+    "review": "⚠️ 仅剩 Auto 黑箱（GLM-5 已于 10.15 从文档移除），Lite ¥40 / Pro ¥200 当前售罄"
+  },
+  {
+    "id": "coding-iflytek",
+    "category": "coding",
+    "name": "讯飞星辰",
+    "type": "vendor",
+    "url": "https://maas.xfyun.cn/packageSubscription",
+    "blurb": "Spark X2 Agent 领衔，高效/速通双档，速率与抵扣倍率偏高",
+    "rating": 2.5,
+    "headline": "¥199 起 · 2 档",
+    "tags": [
+      "Spark",
+      "GLM",
+      "Kimi"
+    ],
+    "asOf": "2026-12-10",
+    "review": "Spark X2 Agent + GLM/DeepSeek/Kimi 等 19 款，高效版 ¥199、速通版 ¥999 首购 ¥699；调用偏慢"
+  },
+  {
+    "id": "coding-wenming",
+    "category": "coding",
+    "name": "稳明光语纪",
+    "type": "aggregator",
+    "url": "https://wenming7.cn/sales?ref=6FRFQW2D",
+    "blurb": "GLM-5.3 按次套餐四档，赠 DS-V4-Flash-0731 2000 次",
+    "rating": 3,
+    "headline": "¥45 起 · 4 档",
+    "tags": [
+      "GLM",
+      "按次",
+      "赠送"
+    ],
+    "featured": true,
+    "asOf": "2026-12-10",
+    "review": "GLM-5.3 按次四档 ¥45/125/249/429，赠 DeepSeek-V4-Flash-0731 2000 次，并发 2"
+  },
+  {
+    "id": "coding-wmai",
+    "category": "coding",
+    "name": "WM AI",
+    "type": "aggregator",
+    "url": "https://wenming7.com/sales",
+    "blurb": "23 款模型按官方 API 价 1× 直用，$6 起六档，免费档日送 qwen3.8-27B",
+    "rating": 3,
+    "headline": "免费起 · 6 档",
+    "tags": [
+      "多模型",
+      "美元",
+      "按量"
+    ],
+    "asOf": "2026-12-10",
+    "review": "23 款模型按官方 API 价 1× 直用，$6/12/24/60/120 六档；免费档日送 qwen3.8-27B，双窗口滚动"
+  },
+  {
+    "id": "coding-jieyue",
+    "category": "coding",
+    "name": "阶跃星辰",
+    "type": "vendor",
+    "url": "https://platform.stepfun.com",
+    "blurb": "Step-5 领衔 10 款（含语音全家桶），Credit 月池制四档",
+    "rating": 3,
+    "headline": "¥49 起 · 4 档",
+    "tags": [
+      "Step",
+      "Credit",
+      "语音"
+    ],
+    "asOf": "2026-12-10",
+    "review": "Step-5 领衔 10 款（含语音全家桶），Credit 月池四档 ¥49-699，不按 5h 扣额"
+  },
+  {
+    "id": "coding-kuaishou",
+    "category": "coding",
+    "name": "快手StreamLake",
+    "type": "vendor",
+    "url": "https://www.streamlake.com/marketing/coding-plan",
+    "blurb": "自研 KAT-Coder-Pro V2.5 三款，按 Prompts 计费四档，禁止 API",
+    "rating": 3,
+    "headline": "¥29 起 · 4 档",
+    "tags": [
+      "KAT",
+      "Prompts计费",
+      "禁止API"
+    ],
+    "asOf": "2026-12-10",
+    "review": "自研 KAT-Coder-Pro V1/V2/V2.5 三款，按 Prompts 计费四档 ¥29-350，禁止 API"
+  },
+  {
+    "id": "coding-opendesign",
+    "category": "coding",
+    "name": "OpenDesign",
+    "type": "vendor",
+    "url": "https://open-design.ai/zh/pricing/",
+    "blurb": "Coding/Design 双线四档，$10 起、月额度 $220 起，旗舰池 21 款",
+    "rating": 5,
+    "headline": "$10 起 · 4 档",
+    "tags": [
+      "多模型",
+      "美元",
+      "设计"
+    ],
+    "asOf": "2026-12-10",
+    "review": "Coding/Design 双线四档 $10-200，月额度 $220-$1,410 按工作空间共享；旗舰池 21 款但 Go 一款不给"
+  },
+  {
+    "id": "coding-taotoken",
+    "category": "coding",
+    "name": "TaoToken",
+    "type": "aggregator",
+    "url": "https://taotoken.net/",
+    "blurb": "GLM-5.3-Flash + DS-V4-Flash 双 Flash 三档，明文禁智能体",
+    "rating": 3,
+    "headline": "¥39 起 · 3 档",
+    "tags": [
+      "GLM",
+      "DeepSeek",
+      "禁Agent"
+    ],
+    "asOf": "2026-12-10",
+    "review": "GLM-5.3-Flash + DS-V4-Flash 双 Flash 三档 ¥39/129/338（季付 117/297/897），明文禁止智能体"
+  },
+  {
+    "id": "coding-commandcode",
+    "category": "coding",
+    "name": "CommandCode",
+    "type": "vendor",
+    "url": "https://commandcode.ai/pricing",
+    "blurb": "闭源旗舰覆盖全，$1 起七档，GOAT $10 换 $100 额度",
+    "rating": 3.5,
+    "headline": "$1 起 · 7 档",
+    "tags": [
+      "多模型",
+      "美元",
+      "闭源旗舰"
+    ],
+    "asOf": "2026-12-10",
+    "review": "闭源旗舰覆盖全，$1 起七档；GOAT $10 换 $100 额度；有首字慢、扣费对不上的反馈"
+  },
+  {
+    "id": "coding-ollama",
+    "category": "coding",
+    "name": "Ollama",
+    "type": "vendor",
+    "url": "https://ollama.com/pricing",
+    "blurb": "云模型按 token 计费，Free/Pro/Max/Team 四档，单价全公开",
+    "rating": 3.5,
+    "headline": "免费起 · 4 档",
+    "tags": [
+      "按token",
+      "透明定价",
+      "本地部署"
+    ],
+    "asOf": "2026-12-10",
+    "review": "按 token 计费、单价全公开；Free/Pro $20/Max $100/Team $500，云模型 21 款"
   },
   {
     "id": "coding-youyun",
@@ -387,37 +346,16 @@
     "name": "优云智算",
     "type": "aggregator",
     "url": "https://passport.compshare.cn/register",
-    "blurb": "GLM-5.2 / DeepSeek-V4-Pro / DeepSeek-V4-Flash / Qwen3.6-Plus / MiniMax-M2.7 / Kimi-K2.6，六档方案",
-    "rating": 2.0,
-    "headline": "¥49/月起 · 六档",
+    "blurb": "UCloud 旗下，12 款模型按 1~3x 倍率抵扣，六档 ¥49 起",
+    "rating": 2,
+    "headline": "¥49 起 · 6 档",
     "tags": [
-      "GLM",
-      "DeepSeek",
-      "Qwen",
-      "MiniMax",
-      "Kimi"
+      "UCloud",
+      "倍率抵扣",
+      "多模型"
     ],
-    "asOf": "2026-07-31",
-    "review": "模型最多：GLM-5.2/DeepSeek-V4-Pro/Flash/Qwen3.6-Plus/MiniMax-M2.7/Kimi-K2.6 全系，¥49 起六档"
-  },
-  {
-    "id": "coding-openstarry",
-    "category": "coding",
-    "name": "OpenStarry",
-    "type": "aggregator",
-    "url": "https://api.openstarry.com/auth?mode=register&aff=X6K8",
-    "blurb": "GLM-5.2 / Kimi-K3 / DeepSeek-V4-Pro / MiniMax-M3 / Kimi-K2.7-Code / Qwen3.7-Max，含免费档",
-    "rating": 1.0,
-    "headline": "免费起 · 含免费档",
-    "tags": [
-      "免费",
-      "GLM",
-      "DeepSeek",
-      "Kimi",
-      "Qwen"
-    ],
-    "asOf": "2026-07-31",
-    "review": "含免费档，模型覆盖广（GLM/Kimi/DeepSeek/MiniMax/Qwen），但评分最低，稳定性存疑"
+    "asOf": "2026-12-10",
+    "review": "UCloud 旗下，12 款模型按 1-3x 倍率抵扣，六档 ¥49-999（300~6,000 次/5h）"
   },
   {
     "id": "coding-opencode",
@@ -425,17 +363,17 @@
     "name": "OpenCode Go",
     "type": "aggregator",
     "url": "https://opencode.ai/",
-    "blurb": "Grok-4.5 / GLM-5.2 / GPT-5.6-Luna / Kimi-K3 / Hy3 等17款模型，按量计费",
-    "rating": 4.0,
-    "headline": "$10/月起 · 17款模型",
+    "blurb": "46 款开源编程模型，Go/Go Plus/Go Teams 三档，$10 起",
+    "rating": 4.5,
+    "headline": "$10 起 · 3 档",
     "tags": [
       "多模型",
       "美元",
-      "Grok"
+      "开源模型"
     ],
-    "asOf": "2026-07-31",
     "featured": true,
-    "review": "OpenCode Go 平台，Grok-4.5/GLM-5.2/GPT-5.6-Luna/Kimi-K3/Hy3 等 17 款模型，$10/月起，按量计费"
+    "asOf": "2026-12-10",
+    "review": "46 款开源模型，Go $10 / Go Plus $40 / Go Teams $20/席；$60/月滚动额度，模型面同价位最广"
   },
   {
     "id": "coding-xkiro",
@@ -443,17 +381,134 @@
     "name": "xKiro",
     "type": "aggregator",
     "url": "https://xkiro.com/ref/3Y9VZSF",
-    "blurb": "AI 路由聚合平台，50+ 模型 / 6 供应商 / 1 API key，OpenAI & Anthropic SDK 兼容，比直连省 50–70%",
-    "rating": 4.5,
-    "headline": "$0 起 · 6 档 · 年付 -20%",
+    "blurb": "143 款目录 / 43 款免费，六档 $0-250，部分模型被指降智",
+    "rating": 2,
+    "headline": "免费起 · 6 档",
     "tags": [
       "多模型",
       "美元",
       "路由聚合"
     ],
     "featured": false,
-    "asOf": "2026-08-06",
-    "review": "Pro $5/月起，月付价格低于多数 Coding Plan；注册送 $5（认证 TG 后），每天有免费 token 额度；统一 API 接入 50+ 模型、6 家供应商，支持 Claude 和 GPT 最新模型，兼容 OpenAI 与 Anthropic SDK；支持智能路由与自动故障转移，适合 Coding Agent。模型和额度均为动态页面数据，购买前应复核官方价格页。"
+    "asOf": "2026-12-10",
+    "review": "⚠️ 143 款目录、43 款免费；六档 $0-250，Pro $5 起；用户反馈多数模型降智/暗中路由，GLM 已回归但谨慎"
+  },
+  {
+    "id": "coding-chatgpt",
+    "category": "coding",
+    "name": "ChatGPT",
+    "type": "vendor",
+    "url": "https://openai.com/chatgpt/pricing/",
+    "blurb": "OpenAI 官方，Plus/Team 双档 $20/$25，GPT-5.4/Codex/Image-2",
+    "rating": 5,
+    "headline": "$20 起 · 2 档",
+    "tags": [
+      "多模态",
+      "Coding",
+      "图片生成"
+    ],
+    "asOf": "2026-12-10",
+    "review": "OpenAI 官方，Plus $20 / Team $25，GPT-5.4/Codex/Image-2 全覆盖（不采纳第三方转售渠道）"
+  },
+  {
+    "id": "coding-charm",
+    "category": "coding",
+    "name": "Charm Hyper",
+    "type": "aggregator",
+    "url": "https://hyper.charm.land/",
+    "blurb": "Shred 五档 + Bundle 三档，$10 起；同价积分较旧版缩水约 7 倍",
+    "rating": 1,
+    "headline": "免费起 · 9 档",
+    "tags": [
+      "多模型",
+      "美元",
+      "积分缩水"
+    ],
+    "asOf": "2026-12-10",
+    "review": "⚠️ 改版后积分缩水约 7 倍：$20 从每天 250 积分变成每周 250；Shred 五档 + Bundle 三档，$10 起"
+  },
+  {
+    "id": "coding-openstarry",
+    "category": "coding",
+    "name": "OpenStarry",
+    "type": "aggregator",
+    "url": "https://api.openstarry.com/auth?mode=register&aff=X6K8",
+    "blurb": "体验/星序/星创/自选四档 ¥5 起，套餐结构多次翻转、稳定性存疑",
+    "rating": 1,
+    "headline": "¥5 起 · 4 档",
+    "tags": [
+      "低价",
+      "多模型",
+      "结构不稳"
+    ],
+    "asOf": "2026-12-10",
+    "review": "体验 ¥5 / 星序 ¥9.9 / 星创 ¥49.9 / 自选 ¥12 起；结构多次翻转，评分最低"
+  },
+  {
+    "id": "coding-meituan",
+    "category": "coding",
+    "name": "Meituan CatPaw",
+    "type": "vendor",
+    "url": "https://catpaw.meituan.com/",
+    "blurb": "美团免费 AI IDE（类 Cursor），需下载客户端",
+    "rating": 4,
+    "headline": "免费 · 1 档",
+    "tags": [
+      "免费",
+      "美团",
+      "IDE"
+    ],
+    "asOf": "2026-12-10",
+    "review": "美团免费 AI IDE（类 Cursor），Agent 编码/Tab 补全/Browser 预览都有，需下载客户端"
+  },
+  {
+    "id": "coding-atomcode",
+    "category": "coding",
+    "name": "AtomCode",
+    "type": "aggregator",
+    "url": "https://atomcode.atomgit.com/",
+    "blurb": "昇腾社区官方，三档限时免费，Lite 体验版每日 2000 名额",
+    "rating": 4,
+    "headline": "免费 · 3 档",
+    "tags": [
+      "免费",
+      "昇腾",
+      "限时"
+    ],
+    "asOf": "2026-12-10",
+    "review": "昇腾社区官方，三档限时免费，Lite 体验版每日 2,000 名额；Qwen4/GLM-5.3-Flash/Lumen 系"
+  },
+  {
+    "id": "coding-sensenova",
+    "category": "coding",
+    "name": "商汤SenseNova",
+    "type": "vendor",
+    "url": "https://www.sensenova.cn/token-plan",
+    "blurb": "SenseNova 6.8 Flash-Lite 免费公测，60,000 积分/5h 全场最高",
+    "rating": 5,
+    "headline": "免费 · 1 档",
+    "tags": [
+      "免费",
+      "自研模型"
+    ],
+    "asOf": "2026-12-10",
+    "review": "SenseNova 6.8 Flash-Lite 免费公测，60,000 积分/5h + 600,000/周，免费额度全场第一"
+  },
+  {
+    "id": "discontinued-baidu",
+    "category": "discontinued",
+    "name": "百度·千帆（已下架）",
+    "type": "vendor",
+    "url": "https://cloud.baidu.com/product/codingplan.html",
+    "blurb": "经典 Coding Plan 已于 2026-06-25 停止续费、7 月迁移至 Token Plan 个人版；已购用户服务周期内不受影响",
+    "rating": 3.0,
+    "headline": "已下架 · 迁移 Token Plan",
+    "tags": [
+      "已下架",
+      "迁移Token"
+    ],
+    "asOf": "2026-07-12",
+    "review": "⚠️ 经典 Coding Plan 2026-06-25 停止续费、7 月迁移至 Token Plan 个人版；已购用户服务周期内不受影响"
   },
   {
     "id": "discontinued-jdcloud",
