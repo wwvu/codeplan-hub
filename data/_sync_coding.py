@@ -159,8 +159,8 @@ PROVIDER_META = {
     },
     "ChatGPT": {
         "id": "coding-chatgpt", "name": "ChatGPT", "type": "vendor",
-        "url": "https://openai.com/chatgpt/pricing/",
-        "blurb": "OpenAI 官方，Plus/Team 双档 $20/$25，GPT-5.4/Codex/Image-2",
+        "url": "https://chatgpt.com/pricing",
+        "blurb": "OpenAI 官方，Plus/Business（原 Team）双档 $20/$25，GPT-5.4/Codex/Image-2",
         "tags": ["多模态", "Coding", "图片生成"],
     },
     "Charm Hyper": {
@@ -257,6 +257,7 @@ PLAN_MODELS_OVERRIDE = {
 # ---------------------------------------------------------------- 套餐展示口径
 # name: 显示名（上游档位名里嵌了价格时去掉）
 PLAN_NAME = {
+    ("ChatGPT", "Team"): "Business",
     ("Charm Hyper", "Shred Diet $10"): "Shred Diet",
     ("Charm Hyper", "Shred Classic $20"): "Shred Classic",
     ("Charm Hyper", "Shred Energy $50"): "Shred Energy",
@@ -301,14 +302,14 @@ PLAN_HIGHLIGHT = {
 # tags 覆盖（默认继承同名旧套餐，其次按模型自动生成）
 PLAN_TAGS = {
     ("ChatGPT", "Plus"): ["多模态", "Coding"],
-    ("ChatGPT", "Team"): ["多模态", "Coding", "团队"],
+    ("ChatGPT", "Business"): ["多模态", "Coding", "团队"],
     ("OpenDesign", "Go"): ["多模型", "美元", "设计"],
     ("CommandCode", "GOAT"): ["闭源旗舰", "美元", "高杠杆"],
     ("WM AI", "Free"): ["免费", "多模型"],
     ("xKiro", "Free"): ["免费", "500K/天"],
 }
 
-# 美元额度型套餐不把 $ 额度塞进「请求数」列
+# 美元额度型套餐不把 $ 额度塞进次数/请求量列
 DOLLAR_PLATFORMS = {"WM AI", "OpenDesign", "OpenCode Go", "xKiro", "Charm Hyper"}
 # 月度额度单位：积分制平台显示 Credits，快手显示 Prompts
 QUOTA_UNITS = {"智谱AI": "credit", "z.ai": "credit", "阶跃星辰": "credit", "快手 StreamLake": "prompt"}
@@ -455,7 +456,7 @@ def plan_badge(name, price, cny, sold_out, override=None):
         return "售罄"
     if price == 0:
         return "免费"
-    if "Team" in name or "Teams" in name or "团队" in name:
+    if "Team" in name or "Teams" in name or "Business" in name or "团队" in name:
         return "团队"
     if cny <= 50:
         return "入门"

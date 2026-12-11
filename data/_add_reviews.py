@@ -9,7 +9,7 @@ PROVIDERS_PATH = BASE_DIR / "providers.json"
 
 REVIEWS = {
     # === Coding 平台 ===
-    "coding-chatgpt": "OpenAI 官方，Plus $20 / Team $25，GPT-5.4/Codex/Image-2 全覆盖（不采纳第三方转售渠道）",
+    "coding-chatgpt": "OpenAI 官方，Plus $20 / Business $25（原 Team），GPT-5.4/Codex/Image-2 全覆盖；卡片直达 chatgpt.com 官方定价页",
     "coding-sensenova": "SenseNova 6.8 Flash-Lite 免费公测，60,000 积分/5h + 600,000/周，免费额度全场第一",
     "coding-zhipu": "⚠️ 积分制：Lite ¥118 / Pro ¥538 / Max ¥1078，季付 8 折、年付 7 折；GLM-5.4 抵扣 4.6/1.1/16，非高峰 5 折",
     "coding-wenming": "GLM-5.3 按次四档 ¥45/125/249/429，赠 DeepSeek-V4-Flash-0731 2000 次，并发 2",

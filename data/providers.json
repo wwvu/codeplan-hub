@@ -398,8 +398,8 @@
     "category": "coding",
     "name": "ChatGPT",
     "type": "vendor",
-    "url": "https://openai.com/chatgpt/pricing/",
-    "blurb": "OpenAI 官方，Plus/Team 双档 $20/$25，GPT-5.4/Codex/Image-2",
+    "url": "https://chatgpt.com/pricing",
+    "blurb": "OpenAI 官方，Plus/Business（原 Team）双档 $20/$25，GPT-5.4/Codex/Image-2",
     "rating": 5,
     "headline": "$20 起 · 2 档",
     "tags": [
@@ -408,7 +408,7 @@
       "图片生成"
     ],
     "asOf": "2026-12-10",
-    "review": "OpenAI 官方，Plus $20 / Team $25，GPT-5.4/Codex/Image-2 全覆盖（不采纳第三方转售渠道）"
+    "review": "OpenAI 官方，Plus $20 / Business $25（原 Team），GPT-5.4/Codex/Image-2 全覆盖；卡片直达 chatgpt.com 官方定价页"
   },
   {
     "id": "coding-charm",
@@ -530,7 +530,7 @@
     "category": "token",
     "name": "ChatGPT",
     "type": "vendor",
-    "url": "https://openai.com/chatgpt/pricing/",
+    "url": "https://chatgpt.com/pricing",
     "blurb": "GPT-5.4 / GPT-Image-2 / GPT-5.3-Codex，Token 方案暂时售罄",
     "rating": 5.0,
     "headline": "$100 · 暂时售罄",

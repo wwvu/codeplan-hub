@@ -9,13 +9,13 @@
 ## ✨ 特性
 
 - **5 大场景 + 已下架归档**：Coding / Token / Video / Image / Audio / 已下架，分类 tab 切换（中转站 relay 数据保留但未上线，不计入展示）
-- **卡片概览**：每家平台一张卡片，星级评分 + 编辑点评 + 支持模型 + 最低价，点击卡片筛选下方对比表
+- **平台目录**：按平台名、模型名或套餐名即时搜索；卡片展示星级、编辑点评、代表模型和最低价，点卡片筛选下方对比表
 - **12 列对比大表**：平台 / 方案 / 开通 / 月付 / 季付折月均 / 年付折月均 / 5h额度 / 周额度 / 月总额度 / 支持模型 / 额外权益 / 备注
 - **多维度筛选**：平台下拉、模型下拉、月付/季付折月均/年付折月均上限、计费方式（全部/Coding/Token/Credits），组合生效
 - **跨币种折算**：美元套餐自动按 7.2 汇率折算人民币参与排序和价格筛选，显示 `$20 ≈¥144`
 - **排行徽章**：入门 / 性价比 / 进阶 / 旗舰 / 活动 / 免费 / 按量 / 售罄 / 团队，同分内可置顶 featured 平台
 - **深 / 浅主题**：跟随系统 + 手动切换，localStorage 持久化
-- **响应式**：桌面 3 列卡片，移动单列；分类 tab 栏横向滑动；对比表横向滚动不撑爆
+- **响应式**：桌面 3 列卡片，移动单列；类别栏和对比表提供横向滑动提示；页面不横向溢出
 - **纯静态**：单文件 HTML + JSON 数据，无构建工具，无后端
 
 ## 📂 分类与覆盖
@@ -132,7 +132,7 @@ boke/
 
 - **6 个平台使用站方邀请码**：稳明光语纪、智谱 AI、字节·方舟、Kimi、OpenStarry、xKiro
 - **其余平台一律官方直链**，不带任何第三方邀请码
-- **ChatGPT** 指向官方定价页 `openai.com/chatgpt/pricing`（美元计价，自动折算人民币对比）
+- **ChatGPT** 的厂商卡片和套餐入口均直达官方 [`chatgpt.com/pricing`](https://chatgpt.com/pricing)；Business 为原 Team（美元计价，自动折算人民币对比）
 
 如需更改邀请链接，Coding 平台改 `data/_sync_coding.py` 的 `PROVIDER_META`，其余分类改 `data/_generate_data.py`，然后运行 `python3 data/_sync_coding.py && python3 data/_generate_data.py` 重新生成（已自动包含编辑点评注入），或直接改 `data/providers.json` / `data/plans.json` 的 `subscribeUrl` / `url` 字段。
 
