@@ -15,7 +15,7 @@ from coding_data import (  # noqa: E402  (同目录生成文件，先取 BASE_DI
 # Token / Video / Image / Audio / 已下架仍在本文件手工维护。
 PROVIDERS = CODING_PROVIDERS + [
     # ---- 已下架 ----
-    {"id": "discontinued-jdcloud", "category": "discontinued", "name": "京东云（已下架）", "type": "vendor", "url": "", "blurb": "Coding Plan 已于2026.07.29停止新购、续费及升级；已购套餐有效期内可用", "rating": 1.0, "headline": "已下架 · 仅存量可用", "tags": ["已下架"], "asOf": "2026-07-31"},
+    {"id": "discontinued-jdcloud", "category": "discontinued", "name": "京东云（已下架）", "type": "vendor", "url": "https://www.jdcloud.com/", "blurb": "Coding Plan 已于2026.07.29停止新购、续费及升级；已购套餐有效期内可用", "rating": 1.0, "headline": "已下架 · 仅存量可用", "tags": ["已下架"], "asOf": "2026-07-31"},
 
     # ---- Token 平台 (9) ----
     {"id": "token-chatgpt", "category": "token", "name": "ChatGPT", "type": "vendor", "url": "https://chatgpt.com/pricing", "blurb": "GPT-5.4 / GPT-Image-2 / GPT-5.3-Codex，Token 方案暂时售罄", "rating": 5.0, "headline": "$100 · 暂时售罄", "tags": ["Token", "暂时售罄"], "asOf": "2026-08-01"},

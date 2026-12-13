@@ -90,6 +90,10 @@ class ProviderPlanConsistencyTests(unittest.TestCase):
         for plan in cls.plans:
             cls.by_provider.setdefault(plan["providerId"], []).append(plan)
 
+    def test_all_provider_card_urls_are_real_https_links(self) -> None:
+        missing = [p["id"] for p in self.providers.values() if not (p.get("url") or "").startswith("https://")]
+        self.assertEqual(missing, [])
+
     def test_all_chatgpt_entry_points_are_official(self) -> None:
         for provider in self.providers.values():
             if provider["name"] == "ChatGPT":

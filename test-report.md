@@ -102,10 +102,11 @@
 
 ## R11 follow-up（2026-12-13）
 
-- 关闭 R10 留下的站点地址与社交图片问题：canonical/OG/JSON-LD/sitemap/robots 统一到 GitHub Pages 项目 URL；新增 1200×630 og-image.png；品牌链接改为相对项目路径。
+- 关闭 R10 留下的站点地址与社交图片问题：canonical/OG/JSON-LD/sitemap/robots 统一到 GitHub Pages 项目 URL；新增 1200×630 og-image.png；品牌链接改为相对项目路径；补齐京东云已下架卡片的空官网链接。
+- 关闭已知空官网链接遗留：AtomCode 使用官方站点，已下架京东云卡片使用 https://www.jdcloud.com/；新增回归检查，provider 卡片 URL 不得为空。
 - 新修：平台/模型筛选关联可访问 label；键盘选卡后焦点转至结果区；加载错误时禁用搜索以保留真实诊断；更新全站日期措辞并在每行显示 plan.asOf。
 - 修正 Token 端 ChatGPT、阿里 Token、Alaya、腾讯 Token 的旧评论/档位声明与生成套餐行不一致；此类重复 R3“摘要与明细脱节”根因，未另计命。
-- 验证：python3 -m unittest discover -s tests（13 passed）；site metadata/data/freshness 红绿合同测试全绿；Chrome 158 CDP 在 375×844 验收筛选名称、焦点移动、error/search 与逐套餐日期；数据生成与 Python/JS 语法检查通过。
+- 验证：python3 -m unittest discover -s tests（14 passed）；site metadata/data/freshness 红绿合同测试全绿；Chrome 158 CDP 在 375×844 验收筛选名称、焦点移动、error/search 与逐套餐日期；数据生成与 Python/JS 语法检查通过。
 - 平台限制：GitHub Pages 项目站的 /codeplan-hub/robots.txt 可访问，但 origin-root /robots.txt 返回 404，故 Sitemap directive 不会通过标准 root robots 自动发现；如需自动提交，需 Search Console 手动提交 sitemap 或配置用户根站点。
 
 ## 下次重启建议
