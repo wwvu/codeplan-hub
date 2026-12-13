@@ -93,12 +93,18 @@
 - 模糊：畸形数据 14 项变异矩阵（4 项 THROW 均安全降级到错误卡）
 - 每项修复：红测试（或红复现）→ 修复 → 绿测试 → 浏览器 Live 复验原场景 → 全量回归
 
-## 遗留风险与未修复项（截至 R10 / 2026-09-05）
+## 遗留风险与未修复项（截至 R12 / 2026-12-13）
 
-无未修复 bug。两项**需用户决策**的已知事项（非 bug）：
-1. `codeplan.example.com` 占位域名 + `og-image.png` 尚未制作——上线时统一替换（.gitignore 已留例外，og-image.png 可直接入库）
-2. AtomCode、京东云（已下架）两个空官网链接，卡片外链指向 `#`
-3. 设计灰区备忘：暗色主题辅助文字（ink-3/ink-4）对比度 3.7–4.0，AA 大字达标、正文级不达标——属编辑取舍，如需无障碍认证需调色
+无未修复 bug。以下为**需用户决策**的已知事项（非 bug，不擅自改动）：
+1. **对比度（WCAG 1.4.3）**——R10 只抽检了暗色次级文字（3.7–4.0，AA 大字达标、正文级不达标）；R12 用 axe-core 全量实测，范围比当时记录的大得多：
+   - 次级文字 `--ink-4`：浅色 `#9a9a9a` 仅 2.4–2.8:1，暗色 `#71717a` 3.1–4.0:1；
+   - 平台强调色直接当文字色/白字底色：29 张 Coding 卡片中 20 张的 CTA 文字不达标（暗色下 13 张），「开通」按钮 64 处白字不达标，最低 1.74:1（美团 `#4ade80`）；
+   - 状态色：「待核实」`#d97706` 3.19:1（浅色主题 238 处），徽章/赠送标签 104 处在 2.4–4.0:1。
+   修后 axe 除 `color-contrast` 外零违规；修复方式 = 调整配色（会改变视觉层级），是否执行待确认。
+2. **桌面端对比表横向溢出但无滑动提示**：>860px 时提示 `display:none`，1440 视口下表格溢出 242px，而 README 写「对比表提供横向滑动提示」（R12-NOTE-01）。
+3. **GitHub Pages 项目站 robots 限制**：`/codeplan-hub/robots.txt` 可访问，但主机根 `/robots.txt` 为 404，sitemap 需经 Search Console 手动提交（R11 记录）。
+
+已关闭：`codeplan.example.com` 占位域名与缺失 `og-image.png`（R11）；AtomCode、京东云空官网链接（R11）。
 
 ## R11 follow-up（2026-12-13）
 
@@ -109,8 +115,25 @@
 - 验证：python3 -m unittest discover -s tests（14 passed）；site metadata/data/freshness 红绿合同测试全绿；Chrome 158 CDP 在 375×844 验收筛选名称、焦点移动、error/search 与逐套餐日期；数据生成与 Python/JS 语法检查通过。
 - 平台限制：GitHub Pages 项目站的 /codeplan-hub/robots.txt 可访问，但 origin-root /robots.txt 返回 404，故 Sitemap directive 不会通过标准 root robots 自动发现；如需自动提交，需 Search Console 手动提交 sitemap 或配置用户根站点。
 
+## R12 follow-up（2026-12-13，接续当日中断的轮次）
+
+- 背景：R12 由上一会话于 21:49 开局（`pre` 快照 = R11 终态）后在 22:22 左右中断，工作区留有 3 处未提交改动且没有 findings 留痕。本轮先用 CDP 对这 3 处逐条做修前/修后实测，再继续挖掘。
+- 主题：无障碍与交互语义。axe-core 4.14.1 全量规则 × 15 组配置（明/暗 × 375/1440 × coding/token/video × 选中/搜索空态）+ CDP 行为取证。
+- 计命修复 5 项：
+  - R12-01 卡片 CTA：`div[role=button]` 内嵌 `<a>`（axe nested-interactive×29）→ 原生 `<button>`；补全遗留版本丢失的平台名上下文（名称 = 视觉隐藏「平台名，」+ 可见文案，选中态由 `aria-pressed` 表达）。
+  - R12-02 主题切换按钮暴露 `aria-pressed`，初始化与每次切换后同步。
+  - R12-03 星级 SVG 补 `role="img"` + 文本替代（原先是无名 image）。
+  - R12-04 非数值评分归一（原先 `clip-path: inset(0 NaN% 0 0)` 被丢弃 = 满星，且排到前列）。
+  - R12-05 选中卡片 ✓ 角标不再遮挡类型徽章（原相交 107px²）。
+- 不计命修复 2 项：R12-06 卡片 CTA 悬停箭头动效从未生效（超出单轮上限）；R12-DUP-01「免费」徽章缺暗色变体（R3 徽章覆盖同族复发）。
+- 回退 1 项：R12-REJECT-01 滚动提示去 `aria-hidden`——实测 HEAD 本就能算出 region 描述，改动无效且会造成重复播报。
+- 验证：`python3 -m unittest discover -s tests`（21 passed，其中 5 个为本轮红→绿契约、1 个为数据契约护栏）；CDP Live 复验 36/36；修后 axe 除 `color-contrast` 外零违规；320/360/512/768/1024 视口无整页横向溢出；分类切换、hash 后退、搜索/空态、数据 404 错误态回归通过；HEAD 与修后的卡片顺序逐项一致。
+- 结算：credited=5，delta=+4，life 12→16，found_total 22→27，rounds_completed=12。
+- 留给用户：对比度（遗留项 1）与桌面端滑动提示（遗留项 2）需决定是否处理。
+
 ## 下次重启建议
 
-- 错题集 `.zcode/agent/mistake-book.md` 已沉淀 24 条根因模式（双头映射漏键 ×3、摘要与明细脱节 ×3、esc 纪律、错误路径收尾、响应式同族排查等），复用价值高于重挖
-- 数据变动时运行 `python3 -m unittest discover -s tests` 与数据生成管线；检查 provider 概要与 plan 行数/价格、originalPrice>price、badge 枚举与 BADGE_CLASS
+- 错题集 `.zcode/agent/mistake-book.md` 已沉淀 32 条根因模式（双头映射漏键 ×3、摘要与明细脱节 ×3、esc 纪律、错误路径收尾、响应式同族排查、嵌套交互控件、状态未暴露、图形无文本替代、畸形数值、浮层未预留空间等），复用价值高于重挖
+- UI 面优先用 axe-core 全量扫描起手（tools-kb 有条目），再用 CDP 对规则违规与几何/焦点/状态做修前修后取证；接手中断轮次时先实测继承的未提交改动
+- 数据变动时运行 `python3 -m unittest discover -s tests` 与数据生成管线；检查 provider 概要与 plan 行数/价格、originalPrice>price、badge 枚举与 BADGE_CLASS（含暗色变体）、rating 数值范围
 - Bug Hunter 外部基线：每轮使用 `launch_bug_hunter.py pre` 实际输出的 BH_PRE_BASELINE；不要将 R1 示例值当作当前基线。

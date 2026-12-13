@@ -59,9 +59,69 @@ class SiteMetadataTests(unittest.TestCase):
     def test_detail_heading_is_programmatically_focusable(self) -> None:
         self.assertRegex(self.html, r'<h2 id="detailTitle" tabindex="-1">套餐对比</h2>')
 
-    def test_keyboard_card_selection_moves_focus_to_results(self) -> None:
-        self.assertIn("selectCard(card.dataset.id, true)", self.html)
+    def test_card_selection_is_a_real_button_and_keeps_focus_path(self) -> None:
+        self.assertIn('<button type="button" class="card-cta"', self.html)
+        self.assertIn("selectCard(card.dataset.id, e.detail === 0)", self.html)
         self.assertIn("focusTarget.focus({ preventScroll: true })", self.html)
+        self.assertNotIn('role="button" tabindex="0" aria-pressed', self.html)
+
+    def test_card_button_name_includes_the_provider_and_its_visible_label(self) -> None:
+        # 29 identical "查看套餐对比" buttons are unusable from a screen-reader button list, and
+        # WCAG 2.5.3 needs the visible text inside the name in *both* states: a visually hidden
+        # provider prefix supplies the context, the visible label carries the action, and
+        # aria-pressed alone carries the selected state. The arrow is its own flex item so the
+        # declared hover effect (gap 2px -> 5px) actually has two items to push apart.
+        self.assertIn(
+            '<button type="button" class="card-cta" aria-pressed="${sel ? \'true\' : \'false\'}">'
+            '<span class="sr-only">${esc(p.name)}，</span>'
+            "<span>${sel ? '已选中 · 取消' : '查看套餐对比'}</span>"
+            "${sel ? '' : '<span>→</span>'}</button>",
+            self.html,
+        )
+        # the exact tag above is the only card-cta markup, so no aria-label can override the text
+        self.assertEqual(self.html.count('class="card-cta"'), 1)
+
+    def test_scroll_hint_describes_the_region_without_being_read_twice(self) -> None:
+        # aria-describedby may point at an aria-hidden node (Chrome still computes the description
+        # from it); hiding the hint keeps it out of linear reading so it is announced only once.
+        self.assertIn('id="cmpScrollHint" aria-hidden="true"', self.html)
+        self.assertIn('aria-describedby="cmpScrollHint"', self.html)
+
+    def test_theme_toggle_exposes_pressed_state(self) -> None:
+        self.assertIn('id="themeToggle" type="button" aria-pressed="false"', self.html)
+        self.assertIn('aria-label="深色主题"', self.html)
+        self.assertIn("function syncThemeButton", self.html)
+        self.assertIn("btn.setAttribute('aria-pressed'", self.html)
+        # synced once at load (stored/system theme) and again after every toggle
+        self.assertEqual(self.html.count("syncThemeButton();"), 2)
+
+    def test_star_rating_has_a_text_alternative_and_tolerates_bad_data(self) -> None:
+        # the stars are the only rating on a card, so the SVG must carry the value itself
+        self.assertIn('role="img" aria-label="\'+esc(ratingAriaLabel(rating))', self.html)
+        self.assertIn("function ratingValue", self.html)
+        # a non-numeric rating used to produce clip-path "inset(0 NaN% 0 0)", which the browser
+        # drops, rendering five full stars and sorting the card to the top
+        self.assertIn("const v = ratingValue(rating);", self.html)
+        self.assertIn("const pct = v == null ? 0 : (v / 5) * 100;", self.html)
+        self.assertIn("(ratingValue(b.rating) ?? -1) - (ratingValue(a.rating) ?? -1)", self.html)
+        self.assertIn("esc(ratingText(prov.rating))", self.html)
+        self.assertNotIn("esc(prov.rating)+'/5'", self.html)
+
+    def test_every_badge_variant_has_a_dark_theme_rule(self) -> None:
+        variants = set(re.findall(r"\.badge\.(b-[a-z]+) \{", self.html))
+        dark = set(re.findall(r'\[data-theme="dark"\] \.badge\.(b-[a-z]+)', self.html))
+        self.assertIn("b-free", variants)
+        # b-meter is painted from theme variables and needs no separate rule
+        self.assertEqual(variants - dark - {"b-meter"}, set())
+
+    def test_selected_card_mark_leaves_the_type_badge_uncovered(self) -> None:
+        # .card.selected::after pins a 20px tick at top:14px/right:14px; the row that holds the
+        # provider-type badge has to reserve the same 28px gutter .card-top already reserves
+        self.assertIn(
+            ".card-stars-row { display: flex; align-items: center; justify-content: space-between; "
+            "margin-bottom: 2px; padding-right: 28px; }",
+            self.html,
+        )
 
     def test_load_error_cannot_be_overwritten_by_search(self) -> None:
         self.assertIn("if (dataLoadError) return;", self.html)
@@ -132,6 +192,17 @@ class ProviderPlanConsistencyTests(unittest.TestCase):
         self.assertEqual(len(plan_ids), len(set(plan_ids)))
         self.assertTrue(all(p["providerId"] in provider_ids for p in self.plans))
         self.assertEqual((len(self.providers), len(self.plans)), (59, 127))
+
+    def test_provider_ratings_are_numbers_on_the_zero_to_five_scale(self) -> None:
+        # README invites hand-editing providers.json; a stray string/bool/null here would otherwise
+        # reach starsHtml() and the card sort
+        bad = [
+            p["id"] for p in self.providers.values()
+            if isinstance(p.get("rating"), bool)
+            or not isinstance(p.get("rating"), (int, float))
+            or not 0 <= p["rating"] <= 5
+        ]
+        self.assertEqual(bad, [])
 
 
 if __name__ == "__main__":

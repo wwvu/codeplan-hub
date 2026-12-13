@@ -30,6 +30,7 @@
 |------|------|------|---------|
 | postmcp | API 契约轰炸（REST/GraphQL/WS/断言） | npm 1.0.4；gitHead 对应 Bencibr/postmcp，npm 中 atomgit/postmcp 链接 404 | https://registry.npmjs.org/%40bencibro%2fpostmcp ; https://api.github.com/repos/Bencibr/postmcp | 2026-12-12 |
 | playwright | UI 视觉/交互（多断点截图/几何断言；支持 --headless / --cdp-endpoint） | npm @playwright/mcp 0.0.87；Node >=20 | https://registry.npmjs.org/%40playwright%2fmcp ; https://github.com/microsoft/playwright-mcp | 2026-12-12 |
+| axe-core | 无障碍自动审计（WCAG 2.x/3.x + best-practice 规则：名称/角色/状态/嵌套交互/对比度）；经 CDP 注入页面后 axe.run() | npm 4.14.1（MPL-2.0）；tgz 的 SHA-1/SHA-512 与 registry dist.shasum/integrity 一致 | https://registry.npmjs.org/axe-core/latest ; https://github.com/dequefoo/axe-core | 2026-12-13 |
 | fuzz_input.py | 变异模糊矩阵 | 本仓库自研脚本；2026-12-12 `--help` 实测可用 | 2026-12-12 |
 | minimize_repro.py | 异常输入最小化 | 本仓库自研脚本；2026-12-12 `--help` 实测可用 | 2026-12-12 |
 
@@ -121,4 +122,5 @@
 - ✅ 自研 corpus_fetch.py 已支持按项目定制：`--query "json parser"`（按项目类型
   搜，种子贴合被测材质）+ `--repo serde-rs/json`（指定仓库提取）——遇解析器/
   格式类目标时用项目类型 query 拉同类项目种子，命中率高于纯语言种子
-- 本库 45 条表格工具条目已于 2026-12-12 按官方 registry/release/API 重新核验，当前在 30 天有效期内；个别项目长期无 release 或已归档的状态已在对应行标明。
+- 本库 46 条表格工具条目：45 条已于 2026-12-12 按官方 registry/release/API 重新核验，axe-core 于 2026-12-13 核验版本与下载包完整性，当前均在 30 天有效期内；个别项目长期无 release 或已归档的状态已在对应行标明。
+- axe-core 使用要点（2026-12-13 实测）：注入后对整页 `axe.run(document, {runOnly:{type:'tag', values:[wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice]}})`；color-contrast 对视口外/被 sticky 顶栏遮挡的节点会归入 incomplete，扫描前把视口高度设为文档高度可显著减少；短文本（≤2 字符、符号）也会进 incomplete，违规数会低估真实对比度问题。

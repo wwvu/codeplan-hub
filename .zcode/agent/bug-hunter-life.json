@@ -1,8 +1,8 @@
 {
-  "life": 12,
-  "found_total": 22,
-  "round": 12,
-  "rounds_completed": 11,
+  "life": 16,
+  "found_total": 27,
+  "round": 13,
+  "rounds_completed": 12,
   "alive": true,
   "mode": "auto",
   "history": [
@@ -130,6 +130,25 @@
         "R11-DUP-01 [R3 同根因复发，修复但不计命] 多个 Token 平台人工点评/档位声明与生成套餐行脱节：token-chatgpt 点评写 ¥28.8/月但套餐为 $100 USD；token-aliyun 文案称 7 档但导出 3 行；token-alaya 称 3 档但只有 1 行；token-tencent 点评称 8 档/¥28 起但导出 4 行/¥39 起。证据：data/_add_reviews.py:45,47,50,52；data/_generate_data.py:21,23,26,28,66,68,72,85-92；/tmp/round11-data-test.py 红转绿。根因与 R3“手工维护摘要字段与明细脱节”相同，按去重规则不计命；已改为与本地记录一致或明确本站收录范围。",
         "R11-KNOWN-01 [此前 test-report.md:98-100 已列遗留，修复不计命] canonical/og:url/JSON-LD/sitemap/robots 仍指向 codeplan.example.com，且 og-image.png 缺失。证据：修前 index.html:8,12,15,22,32、sitemap.xml:5、robots.txt:3；线上项目页 200、og-image 404；/tmp/site-contract-test.py 修前 9 项 RED、修后 0 failure；现改为 https://wwvu.github.io/codeplan-hub/，生成 1200x630 PNG 并增加 alt/dimension。",
         "R11-PLATFORM-NOTE [项目外部署限制，不计命] GitHub Pages project-site 的 robots.txt 位于 /codeplan-hub/robots.txt（200），但 RFC robots discovery 入口 https://wwvu.github.io/robots.txt 为 404；该仓库不能控制 host-root robots 文件，因此 sitemap 需经 Search Console/根站点另行提交。证据：robots.txt:3；curl 线上 root robots=404、project robots=200、sitemap=200；本轮已保证可访问的 sitemap URL 正确。"
+      ]
+    },
+    {
+      "round": 12,
+      "ts": "2026-12-13",
+      "delta": 4,
+      "credited": 5,
+      "life_after": 16,
+      "findings": [
+        "R12-01 [NEW, P2, fixed] 平台卡片是 div[role=\"button\"] 且内嵌官网 <a>（嵌套交互控件），主操作文案只是个 span。证据：HEAD index.html:822,832；观察：axe-core 4.14.1 对 HEAD 报 nested-interactive×29 与 label-content-name-mismatch×29（WCAG 4.1.2 / 2.5.3）；修复：卡片恢复为普通容器，CTA 改为原生 <button type=\"button\">（index.html:854），键盘 Enter/空格 经 click.detail===0 走焦点转移（index.html:872），外链与按钮同级；名称由视觉隐藏的「平台名，」+ 可见文案组成（上一会话遗留的未提交版本丢掉了平台名，29 个按钮同名）；复验：CDP 修后 29 个按钮名称两两不同（如「ChatGPT， 查看套餐对比 →」）、选中态名称含可见文字、无嵌套交互，axe 两条规则清零；tests/test_site_contracts.py::test_card_button_name_includes_the_provider_and_its_visible_label。",
+        "R12-02 [NEW, P2, fixed] 主题切换按钮不暴露状态：明/暗只靠换图标（两个 svg 均 aria-hidden），无障碍树里按钮没有 pressed。证据：HEAD index.html:401；观察：CDP Accessibility.queryAXTree 修前点击前后按钮属性不变、无 pressed；修复：aria-pressed + 固定名称「深色主题」，initTheme 之后与每次 toggle 之后同步（index.html:403,586）；复验：CDP 修后 pressed false→true→false 与 data-theme 一致，持久化后重载仍为 true；tests/test_site_contracts.py::test_theme_toggle_exposes_pressed_state。",
+        "R12-03 [NEW, P2, fixed] 卡片星级评分无文本替代：内联 svg 无 role/aria-label，无障碍树中是无名 image，卡片上唯一的评分信息读屏拿不到（WCAG 1.1.1）。证据：index.html:744；观察：CDP 修前 role=image name=\"\"，而对比表同一评分有文字「5/5」；预期：图形承载的评分必须有可读文本；修复：svg 加 role=\"img\" + aria-label「评分 X / 5」（index.html:751）；复验：CDP 修后 AX name=「评分 5 / 5」；tests/test_site_contracts.py::test_star_rating_has_a_text_alternative_and_tolerates_bad_data。",
+        "R12-04 [NEW, P3, fixed] 非数值/缺失评分渲染为五颗满星并排到前列：rating=\"abc\" 时 clip-path: inset(0 NaN% 0 0) 被浏览器丢弃，排序比较器返回 NaN。证据：index.html:566；复现：CDP 把 coding-kimi 的 rating 改为 \"abc\"/null/true 后 renderAll()，修前 clipPath=none（满星）、卡片升到第 3 位、表格显示「abc/5」；预期：无评分应显示空星并排在末位；修复：ratingValue 归一（Number.isFinite + 0–5 钳制，非法返回 null），排序 null 置底（index.html:538,566,744）；复验：11 组评分取值中 7 组非法值（\"abc\"/undefined/null/true/[]/\"4,5\"/NaN）全部为 0 星、排第 29 位、显示「暂无评分」，越界值钳制到 0–5，合法数据的卡片顺序与修前逐项一致；tests/test_site_contracts.py::test_provider_ratings_are_numbers_on_the_zero_to_five_scale。",
+        "R12-05 [NEW, P3, fixed] 选中卡片的 ✓ 角标遮挡平台类型徽章：.card.selected::after 绝对定位在右上，.card-stars-row 未像 .card-top 那样预留 28px。证据：index.html:171；观察：CDP getBoundingClientRect 修前角标与「官方」徽章相交 107px²（占徽章 16%），1440 与 375 视口均复现，HEAD 与修前一致（自初始提交 515e3f8 存在）；预期：选中态不得遮挡既有文字；修复：.card-stars-row 增加 padding-right:28px（index.html:171）；复验：修后相交面积 0px²，截图确认；tests/test_site_contracts.py::test_selected_card_mark_leaves_the_type_badge_uncovered。",
+        "R12-06 [NEW, P4, fixed, 超出单轮计命上限不计命] 卡片 CTA 悬停箭头动效从未生效：.card-cta 声明 transition:gap 与 hover gap:5px，但内容是单个文本节点，flex 容器只有一个子项。证据：index.html:191；观察：CDP 悬停前后箭头 x 位移 0px、宽度变化 0px（HEAD 与修前一致）；预期：悬停时箭头右移 3px；修复：箭头拆为独立 span（index.html:854）；复验：修后悬停位移 3px。",
+        "R12-DUP-01 [R3「徽章枚举覆盖不全」同族根因复发，修复不计命] 「免费」徽章缺暗色主题变体：其余 6 种着色徽章都有 [data-theme=\"dark\"] 规则，b-free 在暗色下仍是浅绿底 rgb(220,252,231)。证据：index.html:253；观察：CDP 暗色主题计算样式与截图显示免费徽章为亮色药丸，与同屏旗舰/进阶/团队不一致；修复：补暗色规则（与 b-value 同公式）；复验：修后背景为 color(srgb 0.0924 0.2140 0.1464)；tests/test_site_contracts.py::test_every_badge_variant_has_a_dark_theme_rule。",
+        "R12-REJECT-01 [上一会话遗留的未提交改动，实测不成立，已回退，不计命] 滚动提示去掉 aria-hidden=\"true\"。证据：index.html:1167；观察：Chrome 158 对 HEAD 与改后构建的 Accessibility.queryAXTree 均显示 .cmp-tbl-wrap description=「左右滑动查看更多 →」——aria-describedby 引用 aria-hidden 节点本就参与描述计算（accname 规范），该改动不修复任何缺陷，反而让移动端读屏线性阅读时重复播报；处理：回退为 aria-hidden=\"true\"，契约改为 tests/test_site_contracts.py::test_scroll_hint_describes_the_region_without_being_read_twice。",
+        "R12-KNOWN-01 [对比度不足：与 R10 报告遗留项 3 同类，属调色决策，不计命，未修复] axe-core color-contrast 在 15 组配置中均有违规（浅色 1440 下 961 个节点、暗色 668）。证据：index.html:191；观察：(a) 次级文字 --ink-4 浅色 #9a9a9a 仅 2.4–2.8:1、暗色 3.1–4.0:1；(b) 平台强调色直接作文字/底色：29 张 Coding 卡片中 20 张的 CTA 文字不达标（暗色下 13 张）、「开通」按钮 64 处白字不达标，最低 1.74:1（美团 #4ade80）；(c) 状态色：「待核实」#d97706 3.19:1 共 238 处，徽章/赠送标签 104 处在 2.4–4.0:1；预期 WCAG 1.4.3 正文 4.5:1；修复需调整配色，留待用户决定。",
+        "R12-NOTE-01 [观察，不计命，未修复] 桌面端（>860px）对比表横向溢出但滑动提示 display:none：1440 视口下表格 scrollWidth 1680 > clientWidth 1438，提示仅在 ≤860px 显示，而 README 写「对比表提供横向滑动提示」。证据：index.html:1167；观察：CDP 读取 getComputedStyle(hint).display=none 且 scrollWidth>clientWidth；属设计取舍，留待用户决定是否在桌面端也显示提示。"
       ]
     }
   ]

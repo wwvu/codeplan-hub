@@ -154,7 +154,7 @@
   .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-h); border-color: color-mix(in srgb, var(--c) 35%, var(--rule)); }
   .card.selected { border-color: var(--c); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent); }
   .card.selected::after { content: '✓'; position: absolute; top: 14px; right: 14px; width: 20px; height: 20px; border-radius: 50%; background: var(--c); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-  .card:focus-visible { z-index: 1; }
+  .card-cta:focus-visible { outline-offset: 2px; }
   .provider-empty { grid-column: 1 / -1; display: grid; justify-items: center; gap: 8px; padding: 36px 20px; border: 1px dashed var(--rule); border-radius: var(--radius); background: var(--surface); text-align: center; color: var(--ink-3); }
   .provider-empty strong { color: var(--ink); font-size: 15px; font-weight: 600; }
   .provider-empty p { margin: 0; font-size: 13px; }
@@ -167,7 +167,8 @@
   .card-name { font-size: 16px; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; line-height: 1.2; }
   .card-type-badge { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 5px; background: var(--rule-2); color: var(--ink-3); margin-left: auto; flex-shrink: 0; white-space: nowrap; }
 
-  .card-stars-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; }
+  /* 右侧 28px 让位给选中角标 .card.selected::after，与 .card-top 一致，避免 ✓ 压住类型徽章 */
+  .card-stars-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; padding-right: 28px; }
   .stars svg { display: block; }
   .star-empty { stroke: #d4d4d8; }
   [data-theme="dark"] .star-empty { stroke: #52525b; }
@@ -187,7 +188,7 @@
 
   /* 卡片底栏 */
   .card-foot-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
-  .card-cta { font-size: 11px; color: var(--c); font-weight: 500; display: flex; align-items: center; gap: 2px; transition: gap .15s; }
+  .card-cta { font-family: inherit; background: none; border: 0; padding: 0; cursor: pointer; font-size: 11px; color: var(--c); font-weight: 500; display: flex; align-items: center; gap: 2px; transition: gap .15s; }
   .card:hover .card-cta { gap: 5px; }
   .card-link-ext { width: 28px; height: 28px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-4); transition: all .15s; flex-shrink: 0; cursor: pointer; text-decoration: none; }
   .card-link-ext:hover { color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); }
@@ -249,6 +250,7 @@
   .badge.b-team { color: #0891b2; background: #cffafe; }
   [data-theme="dark"] .badge.b-entry { background: color-mix(in srgb, #0ea5e9 22%, var(--surface)); }
   [data-theme="dark"] .badge.b-value { background: color-mix(in srgb, #16a34a 22%, var(--surface)); }
+  [data-theme="dark"] .badge.b-free { background: color-mix(in srgb, #16a34a 22%, var(--surface)); }
   [data-theme="dark"] .badge.b-adv { background: color-mix(in srgb, #6366f1 22%, var(--surface)); }
   [data-theme="dark"] .badge.b-flag { background: color-mix(in srgb, #d97706 22%, var(--surface)); }
   [data-theme="dark"] .badge.b-promo { background: color-mix(in srgb, #db2777 22%, var(--surface)); }
@@ -398,7 +400,7 @@
     </nav>
     <div class="topbar-right">
       <div class="updated" id="updatedTime">—</div>
-      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换深 / 浅色主题">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="深色主题" title="切换到深色主题">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
       </button>
@@ -533,7 +535,7 @@ let _catProvKey = null, _catProvCache = [];
 function catProviders() {
   const key = currentCategory + ':' + PROVIDERS.length;
   if (_catProvKey !== key) {
-    _catProvCache = PROVIDERS.filter(p => p.category === currentCategory).sort((a,b) => b.rating - a.rating || (b.featured?1:0)-(a.featured?1:0) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    _catProvCache = PROVIDERS.filter(p => p.category === currentCategory).sort((a,b) => (ratingValue(b.rating) ?? -1) - (ratingValue(a.rating) ?? -1) || (b.featured?1:0)-(a.featured?1:0) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     _catProvKey = key;
   }
   return _catProvCache;
@@ -560,6 +562,13 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&am
 const badgeHtml = b => b ? '<span class="badge '+(BADGE_CLASS[b]||'b-meter')+'">'+esc(b)+'</span>' : '';
 const USD_TO_CNY = 7.2;
 const curSym = plan => plan.currency === 'USD' ? '$' : '¥';
+// 评分归一：缺失/非数值返回 null。畸形值不能落进算术——inset(0 NaN% 0 0) 会被浏览器丢弃，等于渲染满星
+function ratingValue(r) {
+  const n = typeof r === 'number' ? r : (typeof r === 'string' && r.trim() ? Number(r) : NaN);
+  return Number.isFinite(n) ? Math.min(5, Math.max(0, n)) : null;
+}
+const ratingText = r => { const v = ratingValue(r); return v == null ? '暂无评分' : v + '/5'; };
+const ratingAriaLabel = r => { const v = ratingValue(r); return v == null ? '暂无评分' : '评分 ' + v + ' / 5'; };
 
 // 主题切换
 function initTheme() {
@@ -574,11 +583,21 @@ function initTheme() {
   }
 }
 initTheme();
+function syncThemeButton() {
+  const btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  btn.setAttribute('aria-pressed', String(dark));
+  btn.setAttribute('aria-label', '深色主题');
+  btn.title = dark ? '切换到浅色主题' : '切换到深色主题';
+}
+syncThemeButton();
 function toggleTheme() {
   const cur = document.documentElement.getAttribute('data-theme');
   const next = cur === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', next);
   try { localStorage.setItem('cp-theme', next); } catch (e) { /* 存储不可用时主题切换仍然生效，仅不持久化 */ }
+  syncThemeButton();
 }
 
 const COLORS = {
@@ -723,11 +742,13 @@ function switchCategory(cat) {
 }
 
 function starsHtml(rating) {
-  const pct = Math.max(0, Math.min(100, (rating / 5) * 100));
+  const v = ratingValue(rating);
+  const pct = v == null ? 0 : (v / 5) * 100;
   const clipRight = 100 - pct;
   const d = 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z';
   const row = Array.from({length:5},(_,i)=>'<path d="'+d+'" transform="translate('+(i*22)+',0)"/>').join('');
-  return '<span class="stars"><svg viewBox="0 0 110 22" width="110" height="22">' +
+  // 星标是卡片上唯一的评分信息：SVG 必须自带文本替代，否则读屏只得到一张无名图片
+  return '<span class="stars"><svg viewBox="0 0 110 22" width="110" height="22" role="img" aria-label="'+esc(ratingAriaLabel(rating))+'">' +
     '<g class="star-empty" fill="none" stroke-width="1.5" stroke-linejoin="round">'+row+'</g>' +
     '<g class="star-fill" fill="#f59e0b" style="clip-path: inset(0 '+clipRight+'% 0 0)">'+row+'</g>' +
     '</svg></span>';
@@ -819,7 +840,8 @@ function renderCards() {
     const rev = p.review || '';
     const mchips = models.map(m => '<span class="cm-chip">'+esc(m)+'</span>').join('');
     const sel = selectedProvider === p.id ? ' selected' : '';
-    return `<div class="card${sel}" data-id="${esc(p.id)}" style="--c:${col.c}; --c-bg:${col.bg};" role="button" tabindex="0" aria-pressed="${sel ? 'true' : 'false'}" aria-label="${esc(p.name)}，查看套餐对比">
+    // CTA 名称 = 视觉隐藏的「平台名，」+ 可见文案（可见文字必须包含在名称里，WCAG 2.5.3），选中态由 aria-pressed 表达
+    return `<div class="card${sel}" data-id="${esc(p.id)}" style="--c:${col.c}; --c-bg:${col.bg};">
       <div class="card-stars-row">${starR}<span class="card-type-badge">${esc(typeLabel(p.type))}</span></div>
       <div class="card-top">
         <div class="card-mark">${col.mark}</div>
@@ -829,8 +851,8 @@ function renderCards() {
       ${mchips ? '<div class="card-models">'+mchips+'</div>' : ''}
       ${rev ? '<div class="card-review"><div class="rl"><span class="dot"></span>点评</div><div class="rc">'+esc(rev)+'</div></div>' : ''}
       <div class="card-foot-bar">
-        <span class="card-cta">${sel ? '已选中 · 取消' : '查看套餐对比 →'}</span>
-        <a class="card-link-ext" href="${esc(p.url||'#')}" target="_blank" rel="noopener noreferrer" title="${p.id === 'coding-chatgpt' || p.id === 'token-chatgpt' ? '打开 ChatGPT 官方定价与开通入口' : '打开官网'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+        <button type="button" class="card-cta" aria-pressed="${sel ? 'true' : 'false'}"><span class="sr-only">${esc(p.name)}，</span><span>${sel ? '已选中 · 取消' : '查看套餐对比'}</span>${sel ? '' : '<span>→</span>'}</button>
+        <a class="card-link-ext" href="${esc(p.url||'#')}" target="_blank" rel="noopener noreferrer" aria-label="打开 ${esc(p.name)} 官网" title="${p.id === 'coding-chatgpt' || p.id === 'token-chatgpt' ? '打开 ChatGPT 官方定价与开通入口' : '打开官网'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
       </div>
     </div>`;
   }).join('');
@@ -838,14 +860,16 @@ function renderCards() {
   // 绑定事件（外链已是 <a target="_blank">，点击走浏览器默认新标签打开，无需 window.open）
   grid.querySelectorAll('.card').forEach(card => {
     card.addEventListener('click', (e) => {
-      // 不拦截外链链接（<a> 默认行为继续触发新标签打开）
-      if (e.target.closest('.card-link-ext')) return;
+      // 不拦截 CTA 按钮与外链链接（各自有原生键盘/链接行为）
+      if (e.target.closest('.card-cta, .card-link-ext')) return;
       selectCard(card.dataset.id);
     });
-    // 键盘可达：Tab 聚焦卡片后 Enter/空格 即选中
-    card.addEventListener('keydown', (e) => {
-      if (e.target.closest('.card-link-ext')) return;
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectCard(card.dataset.id, true); }
+  });
+  grid.querySelectorAll('.card-cta').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const card = btn.closest('.card');
+      if (card) selectCard(card.dataset.id, e.detail === 0);
     });
   });
 }
@@ -1124,7 +1148,7 @@ function compareHtml(provs) {
   const rowsHtml = codingPlans.map(plan => {
     const prov = provs.find(p => p.id === plan.providerId);
     const col = colorOf(prov.id);
-    const platCell = '<td class="col-platform" style="--c:'+col.c+'"><div class="cell-plat"><div class="mk">'+col.mark+'</div><div><div class="pn">'+esc(prov.name)+'</div><div class="pt">'+esc(typeLabel(prov.type))+' · '+esc(prov.rating)+'/5</div></div></div></td>';
+    const platCell = '<td class="col-platform" style="--c:'+col.c+'"><div class="cell-plat"><div class="mk">'+col.mark+'</div><div><div class="pn">'+esc(prov.name)+'</div><div class="pt">'+esc(typeLabel(prov.type))+' · '+esc(ratingText(prov.rating))+'</div></div></div></td>';
     const [monthly, quarterly, annual] = priceCell(plan).split('|||');
     const [h5, weekly, monthlyReq] = reqCell(plan).split('|||');
     const sub = '<a class="sub-btn" style="--c:'+col.c+'" href="'+esc(plan.subscribeUrl || prov.url||'#')+'" target="_blank" rel="noopener noreferrer">开通 <span class="arr">↗</span></a>';

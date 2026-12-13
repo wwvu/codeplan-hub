@@ -75,3 +75,37 @@
 
 ## 准备结论
 - 准备完成；本轮可以开工：是。
+
+# 准备记录 — R12（2026-12-13，接续当日中断的轮次）
+
+## 项目识别
+- CodePlan 比价站：静态单文件 index.html（内联 CSS + 原生 JS）+ data/providers.json、data/plans.json；无后端、无构建、无 CI。
+- 本轮范围：无障碍与交互语义（可访问名称/状态/键盘/嵌套交互/对比度）、近期新增的平台搜索与卡片 CTA、数据面畸形输入的渲染健壮性；HEAD=ea5fbb6（R11 收尾）。
+- 入口：本地静态服务（python3 -m http.server，仓库通过符号链接挂载为 /work/，HEAD 版本导出为 /head/）；线上为 GitHub Pages 项目站 /codeplan-hub/。
+
+## 测试类型
+- 黑盒 UI：Headless Chrome 158 + DevTools Protocol 驱动真实页面——无障碍树（Accessibility.queryAXTree）、可信键盘/鼠标输入（Input.dispatch*）、DOM 几何断言、多视口与明暗主题。
+- 自动化：axe-core 4.14.1 全量规则扫描，覆盖 15 组「主题 × 视口 × 分类 × 状态」组合；Python 标准库契约测试。
+- 白盒：通读内联 JS 渲染函数与 CSS，对可疑点写定向探针（评分畸形值矩阵、遮挡几何、悬停位移）。
+
+## 工具调研
+- 本地命中：.zcode/agent/tools-kb.md 于 2026-12-12 核验，45 条表格条目在 30 天有效期内；Playwright/CDP 类 UI 工具条目命中，本机 Chrome 158.0.8127.108 + Node v24.18.0 的 CDP/WebSocket 实测可用。
+- 未命中并补搜：无障碍自动审计专用工具在库内无记录，2026-12-13 直查 npm registry——axe-core 最新 4.14.1（MPL-2.0），来源 https://registry.npmjs.org/axe-core/latest 与 https://github.com/dequefoo/axe-core；已回写 tools-kb.md。
+- 下载包完整性：axe-core-4.14.1.tgz 的 SHA-1 与 registry dist.shasum、SHA-512 与 dist.integrity 均一致（2026-12-13 核对）；包解压在独立目录，仅注入一次性无头浏览器页面。
+- 版本：Python 3.14.4、Git 2.33.0 本机实测；项目无 package.json/pytest 配置，测试入口为 python3 -m unittest discover -s tests。
+
+## 工具选择
+- axe-core 4.14.1：WCAG 2.x/3.x + best-practice 规则全量扫描与修后回归（UI 无障碍面主工具）。
+- Headless Chrome + CDP：axe 覆盖不到的行为取证——修前/修后的 AX 名称与状态、焦点迁移、点击路由、遮挡几何、悬停位移、评分畸形值矩阵。
+- Python 标准库 unittest：静态契约与数据契约（tests/test_site_contracts.py）。
+
+## 工具就绪
+- axe-core 4.14.1 注入页面后 axe.version=4.14.1；CDP 驱动的页面就绪、键盘、鼠标、AX 查询、截图均实测可用；每次运行起一次性无头 Chrome，结束即清理。
+- python3 -m unittest discover -s tests 可运行；可以开工：是。
+
+## 多工具协作
+- axe 全量扫描筛出规则违规 → CDP 取修前/修后证据 → 改码 → axe + CDP 复验（上游喂下游）。
+- 一模块一主工具：index.html 无障碍面 = axe-core + CDP；数据与静态契约 = Python unittest。
+
+## 准备结论
+- 准备完成；本轮可以开工：是。

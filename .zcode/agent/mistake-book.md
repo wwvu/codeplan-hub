@@ -300,3 +300,53 @@
 - 根因：全局 latestDate 被解释成整个数据集的截至日期；表格隐藏了每个 plan 的 asOf。
 - 反思：全局日期应明确表示“最近核验”，并在每条数据旁显示自身来源日期。
 - 实例：index.html updatedTime/remarkCell；tests/test_site_contracts.py freshness test。
+
+## 2026-12-13 R12（CodePlan，无障碍与交互语义）
+### 25. 用 role 模拟按钮的容器里又嵌了原生交互元素
+- 现象：整张卡片是 div[role="button"]，内部还嵌着官网 <a>；axe 报 nested-interactive×29，主操作文案只是个 span。
+- 根因：想用容器 role=button 把「整卡可点」一次变成语义按钮，没考虑后代里还有独立交互控件。
+- 反思：鼠标便利的点击区与语义控件要分开——语义按钮只包主操作，外链保持同级；修完必须查可访问名称（29 个同名按钮等于没有名字），并确认可见文字包含在名称里（WCAG 2.5.3，aria-label 覆盖内容会在状态切换时踩雷）。
+- 同类排查点：所有 role="button"/onclick 容器内的 a/button/select；按钮列表里的名称是否彼此可区分；状态切换前后可见文字是否仍在名称中。
+- 实例：index.html 卡片 CTA（R12-01）；test_card_button_name_includes_the_provider_and_its_visible_label。
+### 26. 状态只靠视觉表达，没有可编程状态
+- 现象：主题切换按钮明/暗只靠换图标（两个 svg 都 aria-hidden），AX 树里按钮没有 pressed。
+- 根因：状态变化只落在 CSS，ARIA 状态属性没有跟着同步。
+- 反思：凡是「切换/开合/选中」类控件，状态必须落到 aria-pressed/aria-expanded/aria-checked，并在初始化（含持久化恢复）和每次切换后同步。
+- 同类排查点：所有 toggle/switch/tab 的三态：初始、持久化恢复、切换后的 AX 树属性。
+- 实例：index.html syncThemeButton（R12-02）；test_theme_toggle_exposes_pressed_state。
+### 27. 纯图形承载的信息没有文本替代
+- 现象：卡片星级是无名内联 svg，AX 树里是一张无名 image；卡片上唯一的评分信息读屏拿不到，而对比表里同一评分有文字。
+- 根因：把 svg 当装饰处理，忘了它承载了数据。
+- 反思：逐个问「这个图/图标/emoji 是否表达了别处没有文字的信息」；是则 role="img" + aria-label。
+- 同类排查点：所有内联 svg、伪元素 content、emoji；同一信息在卡片与表格中的文字版是否一致存在。
+- 实例：index.html starsHtml（R12-03）；test_star_rating_has_a_text_alternative_and_tolerates_bad_data。
+### 28. 畸形数值落进算术后被浏览器静默吞掉
+- 现象：rating="abc" → clip-path: inset(0 NaN% 0 0) 被浏览器丢弃 → 五颗满星；比较器返回 NaN → 卡片排到第 3 位。
+- 根因：直接对数据字段做算术，没有先归一化；「非法 CSS 值被忽略」变成「显示最大值」的静默错误。
+- 反思：进入算术或 CSS 数值的字段先过类型闸门（Number.isFinite + 范围钳制，非法返回 null）；排序比较器对 null 要有确定位置。
+- 同类排查点：所有 `/ N`、`* 100`、`a - b` 比较器里的 JSON 字段；插值进 CSS 的百分比/像素/颜色。
+- 实例：index.html ratingValue/starsHtml/catProviders（R12-04）；test_provider_ratings_are_numbers_on_the_zero_to_five_scale。
+### 29. 绝对定位的浮层没有在相邻内容里预留空间
+- 现象：选中卡片右上角 ✓ 角标盖住「官方/聚合」类型徽章，相交 107px²（占 16%），1440 与 375 均复现。
+- 根因：.card-top 为角标预留了 padding-right:28px，后加的 .card-stars-row（同在右上区域）没预留；历轮 UI 验证只测溢出，没测遮挡。
+- 反思：加绝对定位装饰（角标/徽章/渐变遮罩）时列出所有同角的兄弟行并统一预留；UI 断言要把「状态 × 几何相交」纳入，不只是溢出。
+- 同类排查点：所有 position:absolute 的伪元素/角标 × 同区域兄弟元素的 getBoundingClientRect 相交面积；各交互状态（选中/悬停/错误）下的遮挡。
+- 实例：index.html .card-stars-row（R12-05）；test_selected_card_mark_leaves_the_type_badge_uncovered。
+### 30. 声明了交互效果但结构上不可能触发
+- 现象：.card-cta 声明 transition:gap 与 hover gap:5px，内容却是单个文本节点，flex 容器只有一个子项，悬停位移 0px。
+- 根因：样式按「两段式内容」写，模板是一段文本；从没对动效做位移断言。
+- 反思：动效/交互样式要用前后几何差验证（悬停前后 x/y/宽度），「CSS 没报错」不等于「效果存在」。
+- 同类排查点：gap/margin/transform 类 hover 过渡 × 实际子项数量；所有 :hover/:active/:focus 规则的真实位移。
+- 实例：index.html 卡片 CTA 箭头拆为独立 span（R12-06）。
+### 31. 接手未提交的半成品：先逐条实测再认账
+- 现象：上一会话中断时留下 3 处未提交改动且无 findings 留痕——其中 1 处修的不是缺陷（aria-describedby 引用 aria-hidden 节点本就能算出描述），1 处修复丢了平台名上下文（29 个同名按钮）。
+- 根因：改动没有随做随记证据就中断，接手方只能从 diff 反推意图，容易把「前任写的」当成「已验证的」。
+- 反思：恢复中断轮次时，对每条继承改动做修前/修后实测（自动化工具 + 浏览器），成立才保留，不成立就回退并留痕；自己的修复也要全量复扫（本轮 aria-label 方案就被 axe 抓出 2.5.3 回归）。
+- 同类排查点：所有「工作区有未提交改动 + 无 findings 文件」的恢复场景；每次改完可访问名称/结构后重跑全量规则扫描。
+- 实例：R12-REJECT-01（回退）、R12-01 名称回归（补全）。
+### 32. 对比度靠抽检会漏掉大半
+- 现象：R10 只抽检了暗色次级文字（3.7–4.0:1）并记为设计灰区；R12 用 axe 全量扫描发现浅色主题 961 个节点不达标（最低 1.74:1），「待核实」「开通」按钮、徽章、卡片 CTA 全在其中。
+- 根因：对比度只做了人工抽检，没有按「颜色对 × 主题 × 字号」全量计算；短文本与视口外节点还会被工具归入 incomplete 而低估。
+- 反思：对比度是可计算的全集问题，用工具全量跑并按颜色对聚合，再区分「调色决策」与「功能缺陷」；同一颜色对在一个主题合格不代表另一个主题合格。
+- 同类排查点：所有把品牌色直接用作文字色或白字底色的地方 × 明暗两套主题；状态色（待核实/免费/徽章）。
+- 实例：R12-KNOWN-01（未修复，待用户决定是否做 AA 配色）。
