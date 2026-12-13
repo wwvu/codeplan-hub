@@ -189,7 +189,7 @@
 - 根因：headline 手工写死，plans 增删改后不联动；促销价清理后残留
 - 反思：凡是「摘要 vs 明细」成对的数据（headline/counts/起价），生成端必须有自动一致性校验（本例校验脚本 10 行即可全量兜底）
 - 同类排查点：所有衍生统计字段（计数/最值/聚合）与源数据的一致性
-- 实例：token-tencent、coding-kimi
+- 实例：token-tencent、coding-kimi；R11 token-chatgpt/token-aliyun/token-alaya/token-tencent 重现相同摘要/明细脱节（合并去重，不另计命）
 ### 7. 枚举扩展未同步消费端映射
 - 现象：数据 badge 出现「售罄/团队」，前端映射缺失 fallback 灰色
 - 根因：数据枚举与前端 BADGE_CLASS 双头维护，新增枚举无同步机制
@@ -268,3 +268,35 @@
 - 反思：一个枚举的落地位置清单（数据生成器、前端映射、样式、文档声明）应在改枚举时逐点过；文档里的枚举尽量写「见代码」或由脚本生成
 - 同类排查点：README/文档中所有「枚举型声明」（分类、徽章、筛选维度、字段列表）
 - 实例：README.md 排行徽章行
+
+## 2026-12-12 R11（CodePlan）
+### 19. 项目站链接不能假定部署在域名根目录
+- 现象：GitHub Pages 项目站位于 /codeplan-hub/，品牌链接 href="/" 会跳到 https://wwvu.github.io/ 并返回 404。
+- 根因：绝对根路径忽略 project-pages 的仓库子路径。
+- 反思：单页静态站每个内部导航都按公开 base path 验证；在 repo pages 下优先用 ./ 或显式 base。
+- 实例：index.html 品牌链接改为 href="./"；本地 /boke/ 子路径回归。
+### 20. 可见筛选标题不自动成为控件可访问名称
+- 现象：平台/模型标题是相邻 div，select 的 Accessibility name 为空。
+- 根因：视觉相邻不等于 label-control 关联。
+- 反思：筛选、输入控件用 label[for] 或 aria-label，并以浏览器 AX/labels 检查。
+- 实例：index.html fPlatform/fModels 改用关联 label。
+### 21. 重绘当前焦点节点后必须显式处理焦点
+- 现象：卡片 Enter 触发 renderCards 的 innerHTML 重建，activeElement 回到 BODY。
+- 根因：状态更新替换了触发事件的节点，未将焦点转移到可见结果。
+- 反思：键盘事件导致 DOM 重绘时，显式把焦点送到稳定的后续区域并阻止页面位置跳变。
+- 实例：selectCard 键盘路径把焦点移到套餐表格区域。
+### 22. 数据加载错误态应隔离于普通搜索/空态渲染
+- 现象：HTTP 404 错误卡出现后，输入搜索会把它覆盖成“没有找到匹配的平台”。
+- 根因：catch 与正常 renderCards 共用容器，但无错误态状态门控。
+- 反思：错误状态需禁用/隔离会重绘错误容器的常规交互，做“错误→输入”状态序列测试。
+- 实例：dataLoadError guard 保留诊断卡并禁用搜索。
+### 23. 发布元数据与实际站点基址/资产必须做部署合同测试
+- 现象：canonical、Open Graph、JSON-LD、sitemap/robots 仍指向 example.com，og-image.png 被引用但不存在。
+- 根因：部署域名替换与社交资产落盘依赖手工收尾，没有跨文件自动断言。
+- 反思：把 public base URL 和 og 图片存在/尺寸纳入标准库回归测试；用线上返回码复验。
+- 实例：R11 test_site_contracts.py；当前使用 https://wwvu.github.io/codeplan-hub/ 和 1200×630 PNG。
+### 24. 最新时间戳不能代表全量数据新鲜度
+- 现象：页面用所有 asOf 的 max 显示“数据截至 2026-12-10”，但 Token/Video/Image/Audio 多数记录仍是 2026-08-01。
+- 根因：全局 latestDate 被解释成整个数据集的截至日期；表格隐藏了每个 plan 的 asOf。
+- 反思：全局日期应明确表示“最近核验”，并在每条数据旁显示自身来源日期。
+- 实例：index.html updatedTime/remarkCell；tests/test_site_contracts.py freshness test。

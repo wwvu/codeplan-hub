@@ -1,8 +1,8 @@
 {
-  "life": 8,
-  "found_total": 17,
-  "round": 11,
-  "rounds_completed": 10,
+  "life": 12,
+  "found_total": 22,
+  "round": 12,
+  "rounds_completed": 11,
   "alive": true,
   "mode": "auto",
   "history": [
@@ -113,6 +113,23 @@
       "life_after": 8,
       "findings": [
         "死 CSS 残留第二轮（R4 同根因，去重不计命）：全量 CSS 使用率扫描（141 class 反查 body+JS 引用）发现 4 个零引用类——.cmp-head .ch .rm（旧对比头移除按钮）/.cmp-head .add-hint（旧提示）/.model-spec 及其子选择器 .k（旧模型规格样式，现为 mb-spec 系列）| 证据：index.html:234-236,281-282（删除前行号），扫描脚本零引用确认 | 根因：与 R4 相同——UI 重构后残留 | 修复：删除 5 行，全量扫描死类清零；回归 27 卡片/69 行/27 表头 chip/移动端无溢出全绿。按根因去重规则本项 credited=0，清理义务照尽"
+      ]
+    },
+    {
+      "round": 11,
+      "ts": "2026-12-13",
+      "delta": 4,
+      "credited": 5,
+      "life_after": 12,
+      "findings": [
+        "R11-01 [NEW, P2, fixed] GitHub Pages 项目子站的品牌首页链接误指向主机根目录。证据：index.html:393；修复前锚点 href=\"/\"，线上 /codeplan-hub/ 为 200 而 https://wwvu.github.io/ 为 404；test_site_contracts.py 的 test_brand_returns_to_project_site_not_origin_root 红转绿；现改为 href=\"./\"，本地 /boke/ 子路径确认留在站内。",
+        "R11-02 [NEW, P2, fixed] 平台/模型 select 只有视觉邻接标题，没有可访问名称。证据：index.html:471,475；Chrome 158 无障碍树中 fPlatform/fModels name 为空；tests/test_site_contracts.py:56-57 固化 label[for]；CDP 修后两个 select.labels.length=1，名称分别为平台/模型。",
+        "R11-03 [NEW, P2, fixed] 键盘 Enter 选卡后焦点丢失。证据：index.html:761-782,847-848；Chrome 158、375x844 复现原来 activeElement=BODY；现在 selectCard 键盘路径将焦点转至 .cmp-tbl-wrap 结果区，aria-pressed=true，CDP 回归 PASS。",
+        "R11-04 [NEW, P2, fixed] JSON 加载错误卡可被平台搜索空态覆盖。证据：index.html:798,1211-1218；providers.json 返回 HTTP 404 后输入无匹配词，修前错误卡消失并显示“没有找到匹配的平台”；dataLoadError guard+禁用搜索后错误卡保留，临时 404 静态站 Chrome 红转绿。",
+        "R11-05 [NEW, P2, fixed] 全局 max(asOf) 被标成“数据截至”，掩盖各分类日期差异。证据：index.html:1206-1208,1053-1055；当前 Coding 日期 2026-12-10，而 Token/Video/Image/Audio 为 2026-08-01、Discontinued 最早 2026-07-12；之前全站显示“数据截至 2026-12-10”且套餐行不显示 asOf；现标签改“最近核验/最新核验”，每个来源单元格显示 plan.asOf，tests/test_site_contracts.py freshness test 红转绿。",
+        "R11-DUP-01 [R3 同根因复发，修复但不计命] 多个 Token 平台人工点评/档位声明与生成套餐行脱节：token-chatgpt 点评写 ¥28.8/月但套餐为 $100 USD；token-aliyun 文案称 7 档但导出 3 行；token-alaya 称 3 档但只有 1 行；token-tencent 点评称 8 档/¥28 起但导出 4 行/¥39 起。证据：data/_add_reviews.py:45,47,50,52；data/_generate_data.py:21,23,26,28,66,68,72,85-92；/tmp/round11-data-test.py 红转绿。根因与 R3“手工维护摘要字段与明细脱节”相同，按去重规则不计命；已改为与本地记录一致或明确本站收录范围。",
+        "R11-KNOWN-01 [此前 test-report.md:98-100 已列遗留，修复不计命] canonical/og:url/JSON-LD/sitemap/robots 仍指向 codeplan.example.com，且 og-image.png 缺失。证据：修前 index.html:8,12,15,22,32、sitemap.xml:5、robots.txt:3；线上项目页 200、og-image 404；/tmp/site-contract-test.py 修前 9 项 RED、修后 0 failure；现改为 https://wwvu.github.io/codeplan-hub/，生成 1200x630 PNG 并增加 alt/dimension。",
+        "R11-PLATFORM-NOTE [项目外部署限制，不计命] GitHub Pages project-site 的 robots.txt 位于 /codeplan-hub/robots.txt（200），但 RFC robots discovery 入口 https://wwvu.github.io/robots.txt 为 404；该仓库不能控制 host-root robots 文件，因此 sitemap 需经 Search Console/根站点另行提交。证据：robots.txt:3；curl 线上 root robots=404、project robots=200、sitemap=200；本轮已保证可访问的 sitemap URL 正确。"
       ]
     }
   ]

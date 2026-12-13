@@ -1,9 +1,119 @@
 {
-  "life": 1,
-  "found_total": 0,
-  "round": 1,
-  "rounds_completed": 0,
+  "life": 8,
+  "found_total": 17,
+  "round": 11,
+  "rounds_completed": 10,
   "alive": true,
-  "mode": null,
-  "history": []
+  "mode": "auto",
+  "history": [
+    {
+      "round": 1,
+      "ts": "2026-09-04",
+      "delta": 2,
+      "credited": 3,
+      "life_after": 3,
+      "findings": [
+        "数据字段语义填反：15 条套餐 originalPrice 存促销价而非原价，前端渲染出「现价¥40+划线¥7.9」的颠倒促销语义 | 证据：data/_generate_data.py:93（修复前第7位为7.9）+ data/plans.json 15条 originalPrice<price；浏览器复现「¥40¥7.90仅月付」 | 根因：元组第7位填了首月促销价 | 修复：源头置 None，重跑管线红测试转绿",
+        "移动端横向溢出：375px 视口整页溢出 67px（scrollWidth 442>375）| 证据：index.html:255（.billing-tabs width:fit-content 无响应式处理）；浏览器 getBoundingClientRect .billing-tabs 宽 422 | 修复：index.html:382 @media≤860px flex-wrap:wrap，复验 overflow=false",
+        "hash 路由单向：浏览器后退/前进后 URL 变但分类不还原 | 证据：index.html:681（switchCategory 写 location.hash 无监听）；tab.back() 后 catTabActive=video 而 hash=#token | 修复：index.html:1085 hashchange 监听，复验后退后页面=hash"
+      ]
+    },
+    {
+      "round": 2,
+      "ts": "2026-09-04",
+      "delta": 1,
+      "credited": 2,
+      "life_after": 4,
+      "findings": [
+        "sitemap.xml 声明 6 条 hash fragment URL：搜索引擎协议忽略 fragment，等于把首页重复声明 6 次，SEO 工具会判为重复/无效 URL | 证据：sitemap.xml:4-9（6 条 #coding 等 URL）| 根因：把 hash 路由当成独立页面提交 | 修复：sitemap.xml 只保留唯一可索引首页（1 条），XML 解析复验无 hash",
+        "季/年付列口径歧义：列显示值为「季/年付折算的每月均价」（xKiro Pro 季付列 $4.50 = $5×0.9），但列头「季付均价」用户会读成季度总价（实际 $13.5，3 倍偏差），筛选器「季付上限」同样口径未标注 | 证据：index.html:1013 修复前列头「季付均价」+ xKiro quarterly=4.5 数据 | 根因：billingCycles.quarterly 语义是月均价但 UI 未标注口径 | 修复：列头/筛选器/README 统一改「季付折月均/年付折月均」，Live 复验 xKiro $4.50 显示于正确口径列"
+      ]
+    },
+    {
+      "round": 3,
+      "ts": "2026-09-04",
+      "delta": 1,
+      "credited": 2,
+      "life_after": 5,
+      "findings": [
+        "provider headline 与 plans 数据脱节（同根因两表现：档位数+起步价）| 证据：data/_generate_data.py:47 token-tencent 称 8 档实际 4 条（Lite 39/Standard 99/Pro 299/Max 599）；:47 headline ¥28/月起实际最低 ¥39；:19 coding-kimi headline ¥39/月起实际 ¥49（39 为已清除的首月促销价残留）| 根因：headline 手工维护未与 plans 联动校验 | 修复：8→4 档、¥28→39、¥39→49，全量审计 56 家起步价 PASS，Live 复验卡片「4 档方案·¥39 起」「4 档方案·¥49 起」",
+        "badge 枚举映射缺口：数据 badge 含「售罄」「团队」但前端 BADGE_CLASS 无映射，fallback 到灰色 b-meter（按量样式），「售罄」失去警示语义 | 证据：index.html:551 修复前映射表无 '售罄'/'团队'；token-chatgpt badge=售罄 | 根因：数据枚举扩展时前端映射未同步 | 修复：补 b-soldout（红）/b-team（青）映射与深浅色样式，Live 复验售罄徽章 rgb(220,38,38)"
+      ]
+    },
+    {
+      "round": 4,
+      "ts": "2026-09-05",
+      "delta": 0,
+      "credited": 1,
+      "life_after": 5,
+      "findings": [
+        "死代码：13 组 CSS 选择器（compare-bar 旧多选对比条 / detail-card 单家详情卡 / plan-row pr-* 旧详情行 / card-skeleton 骨架屏 / fb-chips 旧筛选 chip / cat-divider / detail-empty，共 64 行）在 JS 渲染与 HTML body 中零引用 | 证据：index.html:137-147,186-188,191-230,244-247,74（删除前行号）；全量 grep body+JS 引用=0 | 根因：UI 重构为卡片+大表后旧样式未清理 | 修复：精确删除 64 行（含 @keyframes pulse 与媒体查询内死选择器），删后全分类/筛选/选中/移动端溢出回归全绿，index.html 1110→1046 行"
+      ]
+    },
+    {
+      "round": 5,
+      "ts": "2026-09-05",
+      "delta": 1,
+      "credited": 2,
+      "life_after": 6,
+      "findings": [
+        "「已下架」分类首屏统计显示「当前：undefined」| 证据：index.html:995 修复前 catNames 映射缺 discontinued 键（CATEGORIES 有 6 键、catNames 仅 6 键且含不可达的 relay）；浏览器切 #discontinued 复现 heroStat「1家 当前：undefined」| 根因：CATEGORIES 加已下架分类时两个映射表双头维护漏同步（错题 7 同类）| 修复：catNames 复用 CAT_LABELS 单一来源，6 分类绿测试全过、全页无 undefined",
+        "周付订阅被标「一次性」买断价：OpenStarry 星序版(周) 月付列显示「¥9.90一次性」+ 季/年付列「一次性」，用户会误读为 ¥9.9 永久买断（实际每周续订）；同数据稳明 7 天限购活动套餐「一次性」语义成立 | 证据：data/_generate_data.py:206 修复前 build_billing_note 对 periodDays==7 一律返回「一次性」；浏览器复现三列「一次性」| 根因：note 生成只看 periodDays 不看订阅语义 | 修复：按 billingLabel 区分（周付→仅周付），Live 复验「¥9.90仅周付」+ 稳明保留「一次性」"
+      ]
+    },
+    {
+      "round": 6,
+      "ts": "2026-09-05",
+      "delta": 1,
+      "credited": 2,
+      "life_after": 7,
+      "findings": [
+        "esc 纪律契约违规（潜在 XSS）：index.html:531 自声明「所有来自 JSON 数据、将插入 innerHTML 的字符串都必须经过 esc」，但 4 类数据插槽未转义——m.concurrency（字符串字段）、m.calls.toLocaleString()、prov.rating、plan.inputPricePerMillion（死字段）| 证据：红测试注入 concurrency='<img src=x onerror>' 后 DOM 出现真实 img 元素（index.html:866 修复前），calls='<b>injected</b>' 渲染为粗体元素 | 根因：esc 纪律在 modelCell/compareHtml 部分插槽漏应用；README 明确鼓励用户直接编辑 JSON，数据面非可信 | 修复：5 处补 esc/Number 约束，绿测试同载荷不再产生 DOM 元素、正常数字显示不变",
+        "fReset 与计费筛选状态矛盾：重置按钮 onclick 会清 filters.billing，但禁用判定 active 不含 billing——仅选 Credits 计费 tab 时重置按钮禁用，与其自身功能矛盾 | 证据：index.html:804 修复前 active 无 filters.billing；浏览器复现 billing-only 时 fReset.disabled=true | 修复：active 补 filters.billing，复验 billing-only 时可用且点击后 tab 复位"
+      ]
+    },
+    {
+      "round": 7,
+      "ts": "2026-09-05",
+      "delta": 1,
+      "credited": 2,
+      "life_after": 8,
+      "findings": [
+        "数据加载失败错误路径不完整：404 时 r.json() 解析 HTML 得到难懂 SyntaxError 且提示误导（用户可能正开着本地服务器）；catch 分支不收尾 UI——初始 HTML 无 hidden 类的 filterBar 与计费 tab（「全部 0/Coding 0」）在错误态仍然可见 | 证据：index.html:1015 修复前直接 r.json()、:1042 catch 仅写 cardsGrid；黑盒实测 404 时 filterBarVisible=true 且消息为「Unexpected token '<'」 | 根因：错误路径只写了错误卡，没判 r.ok、没回收初始态控件 | 修复：fetchJSON 包裹 r.ok 检查（HTTP 状态+文件名入错误消息），catch 隐藏 filterBar/billingTabs；复验 404 提示真因+控件隐藏、正常路径不受影响",
+        ".gitignore *.png 规则会静默忽略规划中的 SEO 资产：index.html og:image/twitter:image 引用 og-image.png（占位域名待上线时补），但「临时截图」通配规则 *.png 使未来添加的 og-image.png 无法入库且无任何报错 | 证据：.gitignore:17 *.png 与 index.html:15 og:image 引用矛盾；git check-ignore 证实 og-image.png 被忽略 | 根因：通配忽略规则与已知待添加资产冲突，无例外声明 | 修复：加 !og-image.png 例外，git check-ignore 复验 og-image.png 放行、临时截图仍忽略"
+      ]
+    },
+    {
+      "round": 8,
+      "ts": "2026-09-05",
+      "delta": 1,
+      "credited": 2,
+      "life_after": 9,
+      "findings": [
+        "错误卡消息未转义（注入向量）：catch 分支把 e.message 直接插入 innerHTML，而 V8 的 JSON 解析错误消息会嵌入响应体原文片段——损坏/被篡改的数据文件即可把标记带进页面 | 证据：index.html:1050 修复前「数据加载失败：${e.message}」；绿测试用纯 HTML 响应体的 providers.json 复现消息含载荷原文（修复后以转义文本显示、imgInjected=false、onerror 未触发）| 根因：R6 esc 审计覆盖了渲染函数漏了 catch 分支 | 修复：esc(e.message)",
+        "主脚本裸访问 localStorage：initTheme 的 getItem 与 toggleTheme 的 setItem 无 try/catch（头部内联脚本有兜底、主脚本没有）——部分隐私/加固配置下任何 localStorage 访问都抛错，initTheme 在主脚本顶层执行会连累整段脚本死亡（fetch、事件绑定全不执行，站点白屏无 JS）| 证据：index.html:499-511 修复前两处裸访问，与 ：24 头部脚本 try/catch 不一致 | 修复：两函数 try/catch 兜底，getItem 失败回退系统主题、setItem 失败仅不持久化；回归验证切换 dark↔light 且 localStorage 持久化正确"
+      ]
+    },
+    {
+      "round": 9,
+      "ts": "2026-09-05",
+      "delta": 0,
+      "credited": 1,
+      "life_after": 9,
+      "findings": [
+        "README 徽章枚举失真：特性列表写「入门/性价比/进阶/旗舰/活动/免费/按量」7 种，实际数据+前端映射（R3 补 b-soldout/b-team 后）共 9 种 | 证据：README.md:16 修复前缺「售罄/团队」；data/plans.json badge 集合含 售罄/团队，index.html BADGE_CLASS 有对应映射 | 根因：R3 扩枚举时只改了前端映射没同步 README 枚举声明 | 修复：README 补全 9 种",
+        "附（不计命）：畸形数据模糊矩阵 14 项变异实测——4 项 THROW（models 含 null / price 字符串 / plans 含 null / providers 含 null）在真实流程均降级到 R7 加固的错误卡（renderAll 异常落 .then→catch），安全可接受；浏览器后退/前进导航回归通过（hash 与页面双向同步）；首轮标签页崩溃无法复现，记环境偶发不立案"
+      ]
+    },
+    {
+      "round": 10,
+      "ts": "2026-09-05",
+      "delta": -1,
+      "credited": 0,
+      "life_after": 8,
+      "findings": [
+        "死 CSS 残留第二轮（R4 同根因，去重不计命）：全量 CSS 使用率扫描（141 class 反查 body+JS 引用）发现 4 个零引用类——.cmp-head .ch .rm（旧对比头移除按钮）/.cmp-head .add-hint（旧提示）/.model-spec 及其子选择器 .k（旧模型规格样式，现为 mb-spec 系列）| 证据：index.html:234-236,281-282（删除前行号），扫描脚本零引用确认 | 根因：与 R4 相同——UI 重构后残留 | 修复：删除 5 行，全量扫描死类清零；回归 27 卡片/69 行/27 表头 chip/移动端无溢出全绿。按根因去重规则本项 credited=0，清理义务照尽"
+      ]
+    }
+  ]
 }

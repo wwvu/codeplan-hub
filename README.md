@@ -2,7 +2,7 @@
 
 > 中立、免费的 AI 套餐对比站。覆盖 Coding / Token / Video / Image / Audio 五大场景 + 已下架归档，58 家展示平台（另有 1 家中转站数据保留未上线）、127 个套餐档位，一个页面全搞定。
 
-**2026.12.10 数据快照** · 人工核对 · 非爬虫抓取 · 深/浅主题
+**Coding 最近核验 2026.12.10** · 其他套餐显示各自核验日期 · 人工核对 · 非爬虫抓取 · 深/浅主题
 
 ---
 
@@ -54,11 +54,18 @@ python3 -m http.server 8765
 
 或直接用 VS Code Live Server / `npx serve` 等。
 
+静态 SEO 与平台数据契约回归：
+
+```bash
+python3 -m unittest discover -s tests
+```
+
 ## 📁 项目结构
 
 ```
 boke/
 ├── index.html                  # 站点主体（HTML + CSS + JS 单文件）
+├── og-image.png                # 社交分享预览图（1200×630）
 ├── data/
 │   ├── providers.json          # 58 家展示平台 + 1 家中转站保留未上线（共 59 条）
 │   ├── plans.json              # 127 个套餐档位

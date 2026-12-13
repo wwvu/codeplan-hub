@@ -93,15 +93,23 @@
 - 模糊：畸形数据 14 项变异矩阵（4 项 THROW 均安全降级到错误卡）
 - 每项修复：红测试（或红复现）→ 修复 → 绿测试 → 浏览器 Live 复验原场景 → 全量回归
 
-## 遗留风险与未修复项
+## 遗留风险与未修复项（截至 R10 / 2026-09-05）
 
 无未修复 bug。两项**需用户决策**的已知事项（非 bug）：
 1. `codeplan.example.com` 占位域名 + `og-image.png` 尚未制作——上线时统一替换（.gitignore 已留例外，og-image.png 可直接入库）
 2. AtomCode、京东云（已下架）两个空官网链接，卡片外链指向 `#`
 3. 设计灰区备忘：暗色主题辅助文字（ink-3/ink-4）对比度 3.7–4.0，AA 大字达标、正文级不达标——属编辑取舍，如需无障碍认证需调色
 
+## R11 follow-up（2026-12-13）
+
+- 关闭 R10 留下的站点地址与社交图片问题：canonical/OG/JSON-LD/sitemap/robots 统一到 GitHub Pages 项目 URL；新增 1200×630 og-image.png；品牌链接改为相对项目路径。
+- 新修：平台/模型筛选关联可访问 label；键盘选卡后焦点转至结果区；加载错误时禁用搜索以保留真实诊断；更新全站日期措辞并在每行显示 plan.asOf。
+- 修正 Token 端 ChatGPT、阿里 Token、Alaya、腾讯 Token 的旧评论/档位声明与生成套餐行不一致；此类重复 R3“摘要与明细脱节”根因，未另计命。
+- 验证：python3 -m unittest discover -s tests（13 passed）；site metadata/data/freshness 红绿合同测试全绿；Chrome 158 CDP 在 375×844 验收筛选名称、焦点移动、error/search 与逐套餐日期；数据生成与 Python/JS 语法检查通过。
+- 平台限制：GitHub Pages 项目站的 /codeplan-hub/robots.txt 可访问，但 origin-root /robots.txt 返回 404，故 Sitemap directive 不会通过标准 root robots 自动发现；如需自动提交，需 Search Console 手动提交 sitemap 或配置用户根站点。
+
 ## 下次重启建议
 
-- 错题集 `.zcode/agent/mistake-book.md` 已沉淀 17 条根因模式（双头映射漏键 ×3、摘要与明细脱节 ×3、esc 纪律、错误路径收尾、响应式同族排查等），复用价值高于重挖
-- 数据变动时跑一致性探针：headline 起步价 vs plans 最低价、originalPrice>price、badge 枚举 vs BADGE_CLASS
-- 外部基线：`export BH_PRE_BASELINE='{"life": 1, "found_total": 0, "round": 1, "rounds_completed": 0, "alive": true, "mode": null, "history": []}'`
+- 错题集 `.zcode/agent/mistake-book.md` 已沉淀 24 条根因模式（双头映射漏键 ×3、摘要与明细脱节 ×3、esc 纪律、错误路径收尾、响应式同族排查等），复用价值高于重挖
+- 数据变动时运行 `python3 -m unittest discover -s tests` 与数据生成管线；检查 provider 概要与 plan 行数/价格、originalPrice>price、badge 枚举与 BADGE_CLASS
+- Bug Hunter 外部基线：每轮使用 `launch_bug_hunter.py pre` 实际输出的 BH_PRE_BASELINE；不要将 R1 示例值当作当前基线。

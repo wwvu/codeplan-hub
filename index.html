@@ -5,18 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CodePlan 比价 · AI 套餐中立对比</title>
 <meta name="description" content="中立、免费的 AI 套餐对比：Coding + Token + Video + Image + Audio 五大场景，58家平台、127个套餐全覆盖（另有1家中转站未上线）。" />
-<link rel="canonical" href="https://codeplan.example.com/" />
+<link rel="canonical" href="https://wwvu.github.io/codeplan-hub/" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="CodePlan 比价 · AI 套餐中立对比" />
 <meta property="og:description" content="中立、免费的 AI 套餐对比：Coding + Token + Video + Image + Audio 五大场景，58家平台、127个套餐全覆盖。" />
-<meta property="og:url" content="https://codeplan.example.com/" />
+<meta property="og:url" content="https://wwvu.github.io/codeplan-hub/" />
 <meta property="og:site_name" content="CodePlan·比价" />
 <meta property="og:locale" content="zh_CN" />
-<meta property="og:image" content="https://codeplan.example.com/og-image.png" />
+<meta property="og:image" content="https://wwvu.github.io/codeplan-hub/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="CodePlan 比价：58 家平台、127 个 AI 套餐，一页对比" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="CodePlan 比价 · AI 套餐中立对比" />
 <meta name="twitter:description" content="中立、免费的 AI 套餐对比：Coding + Token + Video + Image + Audio 五大场景，58家平台、127个套餐全覆盖。" />
-<meta name="twitter:image" content="https://codeplan.example.com/og-image.png" />
+<meta name="twitter:image" content="https://wwvu.github.io/codeplan-hub/og-image.png" />
+<meta name="twitter:image:alt" content="CodePlan 比价：58 家平台、127 个 AI 套餐，一页对比" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>📊</text></svg>" type="image/svg+xml" />
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
@@ -25,7 +29,7 @@
 (function(){try{var t=localStorage.getItem('cp-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"CodePlan·比价","url":"https://codeplan.example.com/","description":"中立、免费的 AI 套餐对比站，覆盖 Coding/Token/Video/Image/Audio 五大场景"}
+{"@context":"https://schema.org","@type":"WebSite","name":"CodePlan·比价","url":"https://wwvu.github.io/codeplan-hub/","description":"中立、免费的 AI 套餐对比站，覆盖 Coding/Token/Video/Image/Audio 五大场景"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -320,6 +324,7 @@
   .src { font-size: 10px; color: var(--ink-4); font-family: var(--mono); margin-top: 4px; white-space: normal; }
   .src a { color: var(--ink-3); text-decoration: none; border-bottom: 1px dotted var(--ink-5); }
   .src .manual { color: #d97706; }
+  .src .asof { color: var(--ink-5); font-size: 9px; }
 
   .group-empty { padding: 28px 24px; text-align: center; color: var(--ink-4); font-size: 13px; background: var(--surface); border-bottom: 1px solid var(--rule-2); }
   .cmp-note { padding: 14px 20px; font-size: 12px; color: var(--ink-4); line-height: 1.6; background: var(--rule-2); border-top: 1px solid var(--rule); font-weight: 300; }
@@ -385,7 +390,7 @@
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="/">CodePlan<span class="dot">·</span><em>比价</em></a>
+    <a class="brand" href="./">CodePlan<span class="dot">·</span><em>比价</em></a>
     <nav>
       <a href="#cards">厂商</a>
       <a href="#detail">对比</a>
@@ -451,7 +456,7 @@
 <section class="detail-section" id="detail">
   <div class="section-head">
     <div>
-      <h2>套餐对比</h2>
+      <h2 id="detailTitle" tabindex="-1">套餐对比</h2>
       <div class="sub" id="detailSub">所有平台 · 每行一个套餐 · 可按平台/模型/价格上限筛选</div>
     </div>
   </div>
@@ -463,11 +468,11 @@
   </div>
   <div class="filter-bar" id="filterBar">
     <div class="fb-group">
-      <div class="fb-label">平台</div>
+      <label class="fb-label" for="fPlatform">平台</label>
       <select class="fb-select" id="fPlatform"><option value="">全部平台</option></select>
     </div>
     <div class="fb-group">
-      <div class="fb-label">模型</div>
+      <label class="fb-label" for="fModels">模型</label>
       <select class="fb-select" id="fModels"><option value="">全部模型</option></select>
     </div>
     <div class="fb-group">
@@ -509,6 +514,7 @@ let PROVIDERS = [], PLANS = [];
 let currentCategory = 'coding';
 let selectedProvider = null; // 当前选中的卡片
 let providerQuery = ''; // 厂商卡片区搜索词
+let dataLoadError = false; // 数据加载失败后保留错误态，阻止卡片搜索覆盖诊断
 let plansByProvider = new Map(); // providerId -> 该平台套餐（已按折算价升序预排序）
 const filters = { platform: '', model: '', monthly: null, quarterly: null, annual: null, billing: '' };
 
@@ -752,7 +758,7 @@ function providerMinPriceLabel(prov) {
   return '¥' + best.raw;
 }
 
-function selectCard(provId) {
+function selectCard(provId, moveFocusToDetails = false) {
   // 切换选中状态
   if (selectedProvider === provId) {
     selectedProvider = null;
@@ -767,8 +773,13 @@ function selectCard(provId) {
   buildFilterBar(provs);
   document.getElementById('detailBody').innerHTML = compareHtml(provs);
   updateFilterStatus();
-  // 滚动到对比表
-  document.getElementById('detail').scrollIntoView({ behavior:'smooth', block:'start' });
+  // 鼠标操作平滑滚到对比表；键盘操作将焦点转到明确的结果区。
+  const detail = document.getElementById('detail');
+  detail.scrollIntoView({ behavior: moveFocusToDetails ? 'auto' : 'smooth', block:'start' });
+  if (moveFocusToDetails) {
+    const focusTarget = detail.querySelector('.cmp-tbl-wrap') || document.getElementById('detailTitle');
+    if (focusTarget) focusTarget.focus({ preventScroll: true });
+  }
 }
 
 function providerMatches(prov, query) {
@@ -784,6 +795,7 @@ function providerMatches(prov, query) {
 
 function renderCards() {
   const grid = document.getElementById('cardsGrid');
+  if (dataLoadError) return; // catch 已写入的数据错误卡不能被搜索空态覆盖
   const allProviders = catProviders();
   const query = providerQuery.trim();
   const normalizedQuery = query.toLocaleLowerCase();
@@ -833,7 +845,7 @@ function renderCards() {
     // 键盘可达：Tab 聚焦卡片后 Enter/空格 即选中
     card.addEventListener('keydown', (e) => {
       if (e.target.closest('.card-link-ext')) return;
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectCard(card.dataset.id); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectCard(card.dataset.id, true); }
     });
   });
 }
@@ -1038,7 +1050,8 @@ function remarkCell(plan) {
   const parts = [];
   if (plan.highlight) parts.push(esc(plan.highlight));
   if (plan.tags && plan.tags.length) parts.push(plan.tags.map(t => '#'+esc(t)).join(' '));
-  const src = '<div class="src">'+(plan.isPlaceholder ? '<span class="ph"></span>' : '')+(plan.sourceType === 'manual' ? '<span class="manual">手动</span>' : 'API')+' · <a href="'+esc(plan.source || '#')+'" target="_blank" rel="noopener">来源</a></div>';
+  const asOf = plan.asOf ? ' · <span class="asof">核验 '+esc(plan.asOf)+'</span>' : '';
+  const src = '<div class="src">'+(plan.isPlaceholder ? '<span class="ph"></span>' : '')+(plan.sourceType === 'manual' ? '<span class="manual">手动</span>' : 'API')+' · <a href="'+esc(plan.source || '#')+'" target="_blank" rel="noopener">来源</a>'+asOf+'</div>';
   return (parts.length ? '<div class="remark">'+parts.join(' · ')+'</div>' : '') + src;
 }
 
@@ -1168,6 +1181,7 @@ Promise.all([
   fetchJSON('data/providers.json'),
   fetchJSON('data/plans.json')
 ]).then(([prov, plans]) => {
+  dataLoadError = false;
   PROVIDERS = prov; PLANS = plans;
   indexPlans();
   // Check hash for category
@@ -1190,13 +1204,20 @@ Promise.all([
   renderAll();
   const dates = [...PROVIDERS.map(p => p.asOf), ...PLANS.map(p => p.asOf)].filter(Boolean).sort();
   const latestDate = dates.length ? dates[dates.length-1] : null;
-  document.getElementById('updatedTime').textContent = latestDate ? '数据截至 ' + latestDate : '—';
-  document.getElementById('freshnessText').textContent = latestDate ? '人工核验 · ' + latestDate : '核验日期未知';
+  document.getElementById('updatedTime').textContent = latestDate ? '最近核验 ' + latestDate : '—';
+  document.getElementById('freshnessText').textContent = latestDate ? '最新核验 · ' + latestDate : '核验日期未知';
   document.getElementById('detailSub').textContent = CAT_LABELS[currentCategory] + ' · 每行一个套餐 · 可按平台/模型/价格上限筛选';
 }).catch(e => {
-  // 错误态收尾：隐藏空筛选栏与计费 tab（初始 HTML 无 hidden 类，成功路径才会重设），避免残缺控件
+  dataLoadError = true;
+  // 错误态收尾：隐藏空筛选栏与计费 tab，并禁用卡片搜索，保留真实加载错误。
   document.getElementById('filterBar').classList.add('hidden');
   document.getElementById('billingTabs').style.display = 'none';
+  const search = document.getElementById('providerSearch');
+  if (search) { search.disabled = true; search.placeholder = '数据加载失败，搜索不可用'; }
+  const clear = document.getElementById('providerSearchClear');
+  if (clear) clear.hidden = true;
+  const count = document.getElementById('providerCount');
+  if (count) count.textContent = '数据未加载';
   document.getElementById('cardsGrid').innerHTML = `<div style="padding:48px;text-align:center;color:var(--ink-4);grid-column:1/-1">数据加载失败：${esc(e.message)}<br>请确认 data/ 目录完整，或用本地服务器打开（<code>python3 -m http.server 8765</code>）</div>`;
 });
 </script>

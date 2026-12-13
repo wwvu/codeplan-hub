@@ -42,14 +42,14 @@ REVIEWS = {
     "discontinued-jdcloud": "⚠️ Coding Plan 已于 2026.07.29 停止新购、续费及升级；已购套餐有效期内可用，历史套餐见站内「已下架」页面",
 
     # === Token 平台 ===
-    "token-chatgpt": "OpenAI 官方 Token 方案，GPT-5.4/Image-2/Codex，¥28.8/月，暂时售罄",
+    "token-chatgpt": "OpenAI 官方 Token 额度 $100，目前标注暂时售罄；实际开放状态以官方定价页为准",
     "token-opencode": "OpenCode Go，GLM-5.2/GPT-5.6-Luna/DeepSeek-V4-Pro/Kimi-K2.6 等 17 款，$10/月起",
-    "token-aliyun": "按坐席订阅，qwen3.8-max/Qwen3.7-Max/DeepSeek-V4-Pro/GLM-5.2/Kimi-K2.6，Credits 统一计量，不支持退款；标准坐席 ¥150 限时 10 倍加量，尊享坐席 ¥1,398",
+    "token-aliyun": "本站目前列出标准/高级/尊享 3 档，按 Credits 计量；标准 ¥150、尊享 ¥1,398。其他档位若存在，尚未纳入本站列表；不支持退款",
     "token-taotoken": "DeepSeek-V4-Pro/Kimi-K3/GLM-5.2，¥59 起按 Credits 计费，三档含加油包",
     "token-fangzhou": "AFP 积分制，覆盖文本/向量/图像/视频与联网搜索 Harness，兼容编程和 Agent 工具，¥40 起四档",
-    "token-tencent": "⚠️ 仅限 AI 工具（Cursor/Claude Code 等）使用，禁止 API 调用（违者封禁）；暂不支持多模态；8 档方案 ¥28 起，但无公开用量计算器透明度差",
+    "token-tencent": "⚠️ 仅限 AI 工具（Cursor/Claude Code 等）使用，禁止 API 调用（违者封禁）；暂不支持多模态。本站列出 Lite/Standard/Pro/Max 四档，¥39 起；公开用量计算器有限",
     "token-tianyi": "⚠️ 高阶 GLM 模型在高峰期按 3 倍、非高峰期按 2 倍抵扣额度，实际可用量明显低于表面档位；当前页面长期显示售罄/补货",
-    "token-alaya": "Alaya Code，GLM-5.2/GLM-5.1/DeepSeek-V4-Flash，¥199 起三档",
+    "token-alaya": "本站目前仅收录入门版 ¥199/月（3,270万 Tokens/月）；其余档位待核实，购买前以官方信息为准",
     "token-xiaomi": "⚠️ Credit ≠ Token！MiMo-V2.5-Pro 输入/输出按 300/600 Credits 抵扣，属于 Token Plan 不进入 Coding 请求数表；¥39 起四档",
 
     # === Video 平台 ===

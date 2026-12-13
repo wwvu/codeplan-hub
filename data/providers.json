@@ -539,7 +539,7 @@
       "暂时售罄"
     ],
     "asOf": "2026-08-01",
-    "review": "OpenAI 官方 Token 方案，GPT-5.4/Image-2/Codex，¥28.8/月，暂时售罄"
+    "review": "OpenAI 官方 Token 额度 $100，目前标注暂时售罄；实际开放状态以官方定价页为准"
   },
   {
     "id": "token-opencode",
@@ -564,16 +564,16 @@
     "name": "阿里·Token Plan",
     "type": "vendor",
     "url": "https://common-buy.aliyun.com/token-plan",
-    "blurb": "qwen3.8-max-preview / Qwen3.7-Max / DeepSeek-V4-Pro / GLM-5.2 / Kimi-K2.6，7档坐席制",
+    "blurb": "按坐席订阅，当前录入标准/高级/尊享 3 档；涵盖 Qwen/DeepSeek/GLM/Kimi，按 Credits 计量",
     "rating": 3.0,
-    "headline": "¥150/月起 · 坐席制",
+    "headline": "¥150/月起 · 当前展示 3 档",
     "tags": [
       "坐席制",
       "多模型",
       "按 Credits"
     ],
     "asOf": "2026-08-01",
-    "review": "按坐席订阅，qwen3.8-max/Qwen3.7-Max/DeepSeek-V4-Pro/GLM-5.2/Kimi-K2.6，Credits 统一计量，不支持退款；标准坐席 ¥150 限时 10 倍加量，尊享坐席 ¥1,398"
+    "review": "本站目前列出标准/高级/尊享 3 档，按 Credits 计量；标准 ¥150、尊享 ¥1,398。其他档位若存在，尚未纳入本站列表；不支持退款"
   },
   {
     "id": "token-taotoken",
@@ -625,7 +625,7 @@
       "禁止API"
     ],
     "asOf": "2026-08-01",
-    "review": "⚠️ 仅限 AI 工具（Cursor/Claude Code 等）使用，禁止 API 调用（违者封禁）；暂不支持多模态；8 档方案 ¥28 起，但无公开用量计算器透明度差"
+    "review": "⚠️ 仅限 AI 工具（Cursor/Claude Code 等）使用，禁止 API 调用（违者封禁）；暂不支持多模态。本站列出 Lite/Standard/Pro/Max 四档，¥39 起；公开用量计算器有限"
   },
   {
     "id": "token-tianyi",
@@ -650,15 +650,15 @@
     "name": "Alaya Code",
     "type": "aggregator",
     "url": "https://codingplan.alayanew.com/docs/billing",
-    "blurb": "GLM-5.2 / GLM-5.1 / DeepSeek-V4-Flash，三档方案",
+    "blurb": "GLM-5.2 / GLM-5.1 / DeepSeek-V4-Flash；本站当前仅录入入门版 1 档，其他档位待核实",
     "rating": 1.0,
-    "headline": "¥199/月起 · 三档",
+    "headline": "¥199/月 · 当前录入 1 档",
     "tags": [
       "GLM",
       "DeepSeek"
     ],
     "asOf": "2026-08-01",
-    "review": "Alaya Code，GLM-5.2/GLM-5.1/DeepSeek-V4-Flash，¥199 起三档"
+    "review": "本站目前仅收录入门版 ¥199/月（3,270万 Tokens/月）；其余档位待核实，购买前以官方信息为准"
   },
   {
     "id": "token-xiaomi",
